@@ -1,0 +1,2163 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Metadados de SEO e compartilhamento do link (WhatsApp, LinkedIn, etc.) -->
+    <title>Guia Visual de Motivação — Publicidade & Comportamento</title>
+    <meta name="description" content="Painel interativo diário baseado na Análise do Comportamento para criar motivação prática, cronometrar sprints e evoluir na publicidade.">
+    <meta name="theme-color" content="#4f46e5">
+    <meta property="og:title" content="Guia Visual de Motivação Diária">
+    <meta property="og:description" content="Transforme motivação em prática: termômetro do dia, 4 gatilhos de ambiente e arena de sprints cronometrados.">
+    <meta property="og:type" content="website">
+
+    <!-- Metadados para salvar o site como atalho na tela inicial do celular -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Motivação">
+
+    <!-- Favicon SVG inline (UTF-8, sem depender de arquivos externos) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Cpath d='M35 12L17 35h13l-2 17 19-24H34l1-16z' fill='%23ffffff'/%3E%3C/svg%3E">
+
+    <!-- Fonte Inter para leitura limpa em celular e desktop -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuração do Tailwind (fonte Inter + modo escuro por classe) -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-stone-50 text-stone-900 dark:bg-zinc-950 dark:text-zinc-100 font-sans antialiased transition-colors duration-300 min-h-screen overflow-x-hidden">
+
+    <!-- Cabeçalho Fixo com Navegação Leve e Controles do Site -->
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-stone-50/85 dark:bg-zinc-950/85 border-b border-stone-200 dark:border-zinc-800">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
+            <!-- Identidade Visual -->
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                </div>
+                <div class="truncate">
+                    <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate">Guia Visual de Motivação</h1>
+                    <p class="text-xs text-stone-500 dark:text-zinc-400 truncate">Comportamento + Publicidade</p>
+                </div>
+            </div>
+
+            <!-- Controles do Cabeçalho: Sprints, Copiar Link, Som e Tema -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <!-- Badge de Vitórias -->
+                <div id="badge-vitorias" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 text-xs font-semibold">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    <span><span id="contador-sprints">0</span> hoje</span>
+                    <span class="opacity-50">•</span>
+                    <span title="Total acumulado neste dispositivo"><span id="contador-total">0</span> total</span>
+                </div>
+
+                <!-- Botão Configurar IA (útil ao publicar no GitHub Pages) -->
+                <button
+                    id="btn-config-ia"
+                    type="button"
+                    aria-label="Configurações da IA"
+                    title="Configurações da IA (para uso no GitHub Pages)"
+                    class="px-2.5 py-2 rounded-xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5"
+                >
+                    <span aria-hidden="true">✨</span>
+                    <span class="hidden sm:inline">IA</span>
+                </button>
+
+                <!-- Botão Copiar Link do Site -->
+                <button
+                    id="btn-copiar-link"
+                    type="button"
+                    aria-label="Copiar link do site"
+                    title="Copiar link do site"
+                    class="p-2.5 rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-stone-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                >
+                    <svg class="w-5 h-5 text-stone-700 dark:text-zinc-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+                    </svg>
+                </button>
+
+                <!-- Botão Alternar Som de Alerta -->
+                <button
+                    id="btn-som"
+                    type="button"
+                    aria-label="Ativar ou silenciar som do cronômetro"
+                    title="Som do cronômetro"
+                    class="p-2.5 rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-stone-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                >
+                    <!-- Som Ativo -->
+                    <svg id="icone-som-on" class="w-5 h-5 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M11 5L6 9H2v6h4l5 4V5z"/>
+                    </svg>
+                    <!-- Som Mudo -->
+                    <svg id="icone-som-off" class="w-5 h-5 hidden text-stone-400 dark:text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+                    </svg>
+                </button>
+
+                <!-- Botão Modo Claro / Escuro -->
+                <button
+                    id="btn-tema"
+                    type="button"
+                    aria-label="Alternar modo claro e escuro"
+                    title="Alternar tema"
+                    class="p-2.5 rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-stone-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                >
+                    <svg id="icone-sol" class="w-5 h-5 hidden text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364l-1.414-1.414M7.05 7.05 5.636 5.636m12.728 0-1.414 1.414M7.05 16.95l-1.414 1.414M12 8a4 4 0 100 8 4 4 0 000-8z"/>
+                    </svg>
+                    <svg id="icone-lua" class="w-5 h-5 text-stone-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Barra de Navegação Rápida por Âncoras -->
+        <nav aria-label="Atalhos das seções" class="max-w-5xl mx-auto px-4 sm:px-6 pb-2.5 flex items-center gap-2 overflow-x-auto">
+            <a href="#assistente" class="shrink-0 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-200 dark:hover:bg-indigo-900/70 transition-colors">⚡ Assistente de Tarefa</a>
+            <a href="#historico-vitorias" class="shrink-0 px-3 py-1 rounded-full text-xs font-semibold bg-stone-200/70 dark:bg-zinc-800 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 text-stone-700 dark:text-zinc-300 transition-colors">✓ Vitórias de Hoje</a>
+            <a href="#antidoto" class="shrink-0 px-3 py-1 rounded-full text-xs font-semibold bg-stone-200/70 dark:bg-zinc-800 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 text-stone-700 dark:text-zinc-300 transition-colors">🧠 Antídoto & Regra da Água</a>
+        </nav>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8 sm:space-y-10">
+
+        <!-- Resumo Móvel de Sprints (visível apenas em telas pequenas) -->
+        <div class="sm:hidden flex items-center justify-between px-4 py-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/50 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
+            <span>Vitórias registradas</span>
+            <span><strong id="contador-sprints-mobile">0</strong> hoje • <strong id="contador-total-mobile">0</strong> total</span>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- ASSISTENTE INTERATIVO EM 3 TELAS (TAREFA -> ENERGIA -> PLANO & SPRINT) -->
+        <!-- ===================================================================== -->
+        <section id="assistente" aria-labelledby="titulo-assistente" class="scroll-mt-28 space-y-5">
+
+            <!-- Indicador Visual das 3 Etapas (Stepper Clicável) -->
+            <div class="rounded-2xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 p-3 sm:p-4 shadow-sm">
+                <div class="grid grid-cols-3 gap-2" role="tablist" aria-label="Etapas do assistente">
+                    <button type="button" data-ir-etapa="1" class="step-pill flex items-center justify-center sm:justify-start gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
+                        <span class="step-num w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0">1</span>
+                        <span class="truncate">Sua Tarefa</span>
+                    </button>
+                    <button type="button" data-ir-etapa="2" class="step-pill flex items-center justify-center sm:justify-start gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
+                        <span class="step-num w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0">2</span>
+                        <span class="truncate">Sua Energia</span>
+                    </button>
+                    <button type="button" data-ir-etapa="3" class="step-pill flex items-center justify-center sm:justify-start gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
+                        <span class="step-num w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0">3</span>
+                        <span class="truncate">Gatilhos & Sprint</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- =================================================== -->
+            <!-- TELA 1: APENAS DEFINIR A TAREFA (ZERO ATRITO)       -->
+            <!-- =================================================== -->
+            <div id="tela-1" class="rounded-3xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 p-5 sm:p-8 shadow-sm space-y-6">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">
+                        Etapa 1 de 3 • Comece sem atrito
+                    </span>
+                    <h2 id="titulo-assistente" class="text-xl sm:text-2xl font-extrabold tracking-tight">
+                        Qual tarefa você tem ou quer fazer agora?
+                    </h2>
+                    <p class="text-xs sm:text-sm text-stone-500 dark:text-zinc-400 mt-1">
+                        Só digite do jeito que está na sua cabeça. Depois de checar sua energia, a ferramenta vai preencher os <strong>4 gatilhos</strong> automaticamente para deixar a tarefa específica.
+                    </p>
+                </div>
+
+                <!-- Campo Principal da Tarefa -->
+                <div class="space-y-3">
+                    <label for="input-tarefa" class="sr-only">Sua tarefa</label>
+                    <input
+                        id="input-tarefa"
+                        type="text"
+                        maxlength="140"
+                        placeholder="Ex: Criar 5 ideias de anúncio para o treinamento, estudar tráfego pago, atualizar portfólio..."
+                        class="w-full rounded-2xl bg-stone-50 dark:bg-zinc-950 border-2 border-stone-200 dark:border-zinc-800 focus:border-indigo-500 dark:focus:border-indigo-400 px-4 py-4 text-sm sm:text-base font-medium text-stone-900 dark:text-white placeholder-stone-400 dark:placeholder-zinc-500 focus:outline-none transition-colors"
+                    >
+
+                    <!-- Sugestões Rápidas para preencher com 1 toque -->
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-xs font-semibold text-stone-400 dark:text-zinc-500">Exemplos rápidos:</span>
+                        <button type="button" data-exemplo="Criar 5 ideias de anúncio e copy para uma marca" class="btn-exemplo px-3 py-1 rounded-full text-xs font-medium bg-stone-100 dark:bg-zinc-800 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 text-stone-700 dark:text-zinc-300 transition-colors cursor-pointer">
+                            Criar copy / anúncio
+                        </button>
+                        <button type="button" data-exemplo="Revisar conteúdo do treinamento e criar 1 resumo prático" class="btn-exemplo px-3 py-1 rounded-full text-xs font-medium bg-stone-100 dark:bg-zinc-800 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 text-stone-700 dark:text-zinc-300 transition-colors cursor-pointer">
+                            Revisar treinamento
+                        </button>
+                        <button type="button" data-exemplo="Montar um mini-case de publicidade para o meu portfólio" class="btn-exemplo px-3 py-1 rounded-full text-xs font-medium bg-stone-100 dark:bg-zinc-800 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 text-stone-700 dark:text-zinc-300 transition-colors cursor-pointer">
+                            Montar portfólio
+                        </button>
+                        <button type="button" data-exemplo="Organizar minhas demandas e responder mensagens pendentes" class="btn-exemplo px-3 py-1 rounded-full text-xs font-medium bg-stone-100 dark:bg-zinc-800 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 text-stone-700 dark:text-zinc-300 transition-colors cursor-pointer">
+                            Destravar rotina
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Explicação visual do que a ferramenta vai montar automaticamente -->
+                <div class="rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-800/50 p-4 flex items-start gap-3">
+                    <span class="text-lg shrink-0 mt-0.5" aria-hidden="true">✨</span>
+                    <div class="text-xs sm:text-sm text-indigo-950 dark:text-indigo-200 leading-relaxed">
+                        <strong>Preenchimento automático dos 4 gatilhos:</strong> você não precisa quebrar a cabeça agora. Assim que escolher sua energia na próxima tela, a IA define automaticamente o <em>Recorte de Tempo</em>, a <em>Entrega Visível</em>, o <em>Olhar de Pares</em> e o <em>Ritual Sensorial</em> ideais para essa tarefa (e você poderá editar qualquer um deles se quiser).
+                    </div>
+                </div>
+
+                <!-- Ação da Etapa 1: Botão Próximo -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
+                    <button
+                        id="btn-limpar-form"
+                        type="button"
+                        class="px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-stone-500 dark:text-zinc-400 hover:bg-stone-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                    >
+                        Limpar tarefa
+                    </button>
+                    <button
+                        id="btn-proximo-energia"
+                        type="button"
+                        class="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm sm:text-base shadow-md shadow-indigo-600/20 transition-all cursor-pointer flex items-center justify-center gap-2"
+                    >
+                        <span>Próximo: Como está sua energia?</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- =================================================== -->
+            <!-- TELA 2: PERGUNTA DE ENERGIA NO MOMENTO              -->
+            <!-- =================================================== -->
+            <div id="tela-2" class="hidden rounded-3xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 p-5 sm:p-8 shadow-sm space-y-6">
+                <!-- Resumo compacto da tarefa informada na Etapa 1 -->
+                <div class="rounded-2xl bg-stone-100/90 dark:bg-zinc-800/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-stone-500 dark:text-zinc-400">Tarefa escolhida</span>
+                        <p id="resumo-tarefa-etapa2" class="text-sm sm:text-base font-bold text-stone-900 dark:text-white truncate"></p>
+                    </div>
+                    <button
+                        id="btn-voltar-etapa1"
+                        type="button"
+                        class="self-start sm:self-center shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-700 hover:border-indigo-400 transition-colors cursor-pointer"
+                    >
+                        ← Editar tarefa
+                    </button>
+                </div>
+
+                <div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-1">
+                        Etapa 2 de 3 • Calibragem Comportamental
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+                        Como está a sua energia neste momento?
+                    </h2>
+                    <p class="text-xs sm:text-sm text-stone-500 dark:text-zinc-400 mt-1">
+                        Seja 100% sincero. Isso calibra o tamanho do primeiro passo, os gatilhos e os desafios do seu sprint para você não travar.
+                    </p>
+                </div>
+
+                <!-- 3 Cartões Grandes de Energia -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" role="radiogroup" aria-label="Nível de energia no momento">
+                    <button type="button" data-energia="devagar" class="card-energia text-left p-5 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between gap-4">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-3xl" aria-hidden="true">🐢</span>
+                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300">Bloco 15 min</span>
+                            </div>
+                            <h3 class="font-extrabold text-base sm:text-lg">Devagar / Travado</h3>
+                            <p class="text-xs sm:text-sm opacity-80 leading-relaxed">
+                                Pouca vontade, mente lenta, sem pressão externa puxando. Preciso de um passo bem pequeno para destravar.
+                            </p>
+                        </div>
+                        <div class="text-xs font-bold text-sky-600 dark:text-sky-400">Foco: vencer a inércia</div>
+                    </button>
+
+                    <button type="button" data-energia="comum" class="card-energia text-left p-5 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between gap-4">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-3xl" aria-hidden="true">⚡</span>
+                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300">Bloco 25-40 min</span>
+                            </div>
+                            <h3 class="font-extrabold text-base sm:text-lg">Comum / Neutra</h3>
+                            <p class="text-xs sm:text-sm opacity-80 leading-relaxed">
+                                Nem cansado, nem empolgado. Se tiver desafio fechado e cronômetro rodando, eu engreno bem.
+                            </p>
+                        </div>
+                        <div class="text-xs font-bold text-amber-600 dark:text-amber-400">Foco: ritmo de jogo</div>
+                    </button>
+
+                    <button type="button" data-energia="alta" class="card-energia text-left p-5 rounded-2xl border-2 transition-all cursor-pointer flex flex-col justify-between gap-4">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-3xl" aria-hidden="true">🔥</span>
+                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Bloco 40 min</span>
+                            </div>
+                            <h3 class="font-extrabold text-base sm:text-lg">Alta / Empolgado</h3>
+                            <p class="text-xs sm:text-sm opacity-80 leading-relaxed">
+                                Dia de treinamento, prazo real ou pique alto. Quero aproveitar o embalo para produzir algo forte e plantar o amanhã.
+                            </p>
+                        </div>
+                        <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400">Foco: entrega de impacto</div>
+                    </button>
+                </div>
+
+                <!-- Botões da Etapa 2 -->
+                <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
+                    <button
+                        id="btn-voltar-etapa1-rodape"
+                        type="button"
+                        class="px-5 py-3 rounded-2xl border border-stone-200 dark:border-zinc-700 text-sm font-bold text-stone-700 dark:text-zinc-300 hover:bg-stone-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                    >
+                        ← Voltar
+                    </button>
+                    <button
+                        id="btn-gerar-plano"
+                        type="button"
+                        class="px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm sm:text-base shadow-md shadow-indigo-600/20 transition-all cursor-pointer flex items-center justify-center gap-2"
+                    >
+                        <span>Preencher 4 Gatilhos & Gerar Plano</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- =================================================== -->
+            <!-- TELA 3: 4 GATILHOS AUTO-PREENCHIDOS + PLANO + SPRINT -->
+            <!-- =================================================== -->
+            <!-- TELA 3: PLANO PERSONALIZADO + ARENA DE SPRINT       -->
+            <!-- =================================================== -->
+            <div id="tela-3" class="hidden space-y-6">
+
+                <!-- Estado de Carregamento enquanto a IA monta o plano sob medida -->
+                <div id="estado-carregando-ia" class="hidden rounded-3xl bg-white dark:bg-zinc-900 border border-indigo-200 dark:border-indigo-800/60 p-8 sm:p-12 shadow-sm text-center space-y-4">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-600/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center animate-pulse">
+                        <svg class="w-7 h-7 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                        </svg>
+                    </div>
+                    <div class="space-y-1 max-w-md mx-auto">
+                        <h3 id="titulo-carregando-ia" class="text-lg sm:text-xl font-extrabold tracking-tight">
+                            Preenchendo os 4 gatilhos e montando seu plano...
+                        </h3>
+                        <p class="text-xs sm:text-sm text-stone-500 dark:text-zinc-400">
+                            Calibrando tempo, entrega visível, olhar de pares, ritual e desafios exclusivos para a sua tarefa e energia atual.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Conteúdo do Plano Gerado -->
+                <div id="conteudo-plano-ia" class="space-y-6">
+
+                <!-- Aviso discreto caso esteja no modo reserva (ex: sem internet ou GitHub Pages sem chave) -->
+                <div id="aviso-modo-offline" class="hidden rounded-2xl bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/60 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amber-900 dark:text-amber-200">
+                    <span>
+                        <strong>Modo offline/reserva ativo:</strong> não foi possível conectar à IA agora. Se você publicou no GitHub Pages, clique em <strong>✨ IA</strong> no topo para inserir sua chave gratuita do Google AI Studio.
+                    </span>
+                    <button
+                        id="btn-abrir-config-aviso"
+                        type="button"
+                        class="self-start sm:self-center shrink-0 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-white font-bold cursor-pointer"
+                    >
+                        Configurar IA
+                    </button>
+                </div>
+
+                <!-- Cartão de Cabeçalho da Missão Atual -->
+                <div class="rounded-3xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 p-5 sm:p-7 shadow-sm space-y-5">
+                    <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                                    Etapa 3 de 3 • Missão Específica & Plano
+                                </span>
+                                <span id="badge-origem-plano" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+                                    ✨ Personalizado por IA
+                                </span>
+                                <span id="badge-energia-plano" class="px-2.5 py-0.5 rounded-full text-xs font-bold"></span>
+                                <span id="badge-categoria-plano" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-stone-100 dark:bg-zinc-800 text-stone-600 dark:text-zinc-300"></span>
+                            </div>
+                            <h2 id="titulo-tarefa-plano" class="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug"></h2>
+                            <!-- Diagnóstico comportamental curto gerado pela IA -->
+                            <p id="diagnostico-ia" class="hidden text-xs sm:text-sm text-stone-600 dark:text-zinc-300 leading-relaxed bg-stone-50 dark:bg-zinc-800/60 border border-stone-200/80 dark:border-zinc-700/70 rounded-2xl px-4 py-3"></p>
+                        </div>
+
+                        <!-- Ações Rápidas -->
+                        <div class="flex items-center gap-2 shrink-0 flex-wrap">
+                            <button
+                                id="btn-trocar-energia"
+                                type="button"
+                                class="px-3.5 py-2 rounded-xl text-xs font-bold border border-stone-200 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-800 hover:border-indigo-400 transition-colors cursor-pointer"
+                            >
+                                Trocar energia
+                            </button>
+                            <button
+                                id="btn-nova-tarefa"
+                                type="button"
+                                class="px-3.5 py-2 rounded-xl text-xs font-bold border border-stone-200 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-800 hover:border-indigo-400 transition-colors cursor-pointer"
+                            >
+                                Nova tarefa
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- BLOCO DOS 4 GATILHOS PREENCHIDOS AUTOMATICAMENTE PELA FERRAMENTA -->
+                    <div class="rounded-2xl bg-stone-50/90 dark:bg-zinc-950/70 border border-stone-200 dark:border-zinc-800 p-4 sm:p-5 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h3 class="text-sm sm:text-base font-extrabold text-stone-900 dark:text-white">
+                                        Os 4 gatilhos preenchidos para esta tarefa
+                                    </h3>
+                                    <span id="badge-gatilhos-check" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+                                        0/4 prontos
+                                    </span>
+                                </div>
+                                <p class="text-xs text-stone-500 dark:text-zinc-400 mt-0.5">
+                                    Já preenchemos tudo conforme sua tarefa e energia. Marque cada um conforme preparar (ou edite se quiser mudar).
+                                </p>
+                            </div>
+                            <button
+                                id="btn-recalibrar-gatilhos"
+                                type="button"
+                                class="hidden self-start sm:self-center shrink-0 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-colors cursor-pointer"
+                            >
+                                Recalibrar plano com minhas edições ✨
+                            </button>
+                        </div>
+
+                        <!-- Descrição Específica Integrada (Tarefa + 4 Gatilhos) -->
+                        <div class="rounded-xl bg-indigo-50/90 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/60 px-4 py-3 space-y-1">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                                Missão específica montada:
+                            </span>
+                            <p id="missao-especifica-texto" class="text-xs sm:text-sm font-semibold text-indigo-950 dark:text-indigo-100 leading-relaxed"></p>
+                        </div>
+
+                        <!-- Grade 2x2 dos 4 Gatilhos Auto-preenchidos (Editáveis + Checklist) -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <!-- Gatilho 1: Recorte de Tempo -->
+                            <div class="card-gatilho-auto rounded-2xl p-3.5 bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 space-y-2.5 transition-colors" data-card-gatilho="tempo">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-bold text-xs sm:text-sm flex items-center gap-1.5">⏱️ 1. Recorte de Tempo</span>
+                                    <button type="button" data-check-gatilho="tempo" aria-label="Marcar gatilho de tempo como pronto" class="btn-check-gatilho px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors cursor-pointer">
+                                        Marcar pronto
+                                    </button>
+                                </div>
+                                <div class="grid grid-cols-3 gap-1.5" role="group" aria-label="Recorte de tempo preenchido">
+                                    <button type="button" data-gatilho-tempo="15" class="btn-g-tempo py-1.5 px-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer">15 min</button>
+                                    <button type="button" data-gatilho-tempo="25" class="btn-g-tempo py-1.5 px-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer">25 min</button>
+                                    <button type="button" data-gatilho-tempo="40" class="btn-g-tempo py-1.5 px-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer">40 min</button>
+                                </div>
+                                <p id="motivo-g-tempo" class="text-[11px] text-stone-500 dark:text-zinc-400 leading-snug"></p>
+                            </div>
+
+                            <!-- Gatilho 2: Entrega Visível ("Accepted") -->
+                            <div class="card-gatilho-auto rounded-2xl p-3.5 bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 space-y-2 transition-colors" data-card-gatilho="feedback">
+                                <div class="flex items-center justify-between gap-2">
+                                    <label for="input-g-feedback" class="font-bold text-xs sm:text-sm flex items-center gap-1.5">✅ 2. Entrega Visível ("Accepted")</label>
+                                    <button type="button" data-check-gatilho="feedback" aria-label="Marcar gatilho de entrega como pronto" class="btn-check-gatilho px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors cursor-pointer">
+                                        Marcar pronto
+                                    </button>
+                                </div>
+                                <input
+                                    id="input-g-feedback"
+                                    type="text"
+                                    maxlength="140"
+                                    class="w-full rounded-xl bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-700 px-3 py-2 text-xs sm:text-sm font-medium text-stone-800 dark:text-zinc-100 focus:outline-none focus:border-indigo-500"
+                                >
+                            </div>
+
+                            <!-- Gatilho 3: Olhar de Pares / Público -->
+                            <div class="card-gatilho-auto rounded-2xl p-3.5 bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 space-y-2 transition-colors" data-card-gatilho="social">
+                                <div class="flex items-center justify-between gap-2">
+                                    <label for="input-g-social" class="font-bold text-xs sm:text-sm flex items-center gap-1.5">👀 3. Olhar de Pares / Público</label>
+                                    <button type="button" data-check-gatilho="social" aria-label="Marcar gatilho social como pronto" class="btn-check-gatilho px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors cursor-pointer">
+                                        Marcar pronto
+                                    </button>
+                                </div>
+                                <input
+                                    id="input-g-social"
+                                    type="text"
+                                    maxlength="140"
+                                    class="w-full rounded-xl bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-700 px-3 py-2 text-xs sm:text-sm font-medium text-stone-800 dark:text-zinc-100 focus:outline-none focus:border-indigo-500"
+                                >
+                            </div>
+
+                            <!-- Gatilho 4: Ritual Sensorial Gostoso -->
+                            <div class="card-gatilho-auto rounded-2xl p-3.5 bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 space-y-2 transition-colors" data-card-gatilho="ritual">
+                                <div class="flex items-center justify-between gap-2">
+                                    <label for="input-g-ritual" class="font-bold text-xs sm:text-sm flex items-center gap-1.5">🎧 4. Ritual Sensorial Gostoso</label>
+                                    <button type="button" data-check-gatilho="ritual" aria-label="Marcar gatilho de ritual como pronto" class="btn-check-gatilho px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors cursor-pointer">
+                                        Marcar pronto
+                                    </button>
+                                </div>
+                                <input
+                                    id="input-g-ritual"
+                                    type="text"
+                                    maxlength="140"
+                                    class="w-full rounded-xl bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-700 px-3 py-2 text-xs sm:text-sm font-medium text-stone-800 dark:text-zinc-100 focus:outline-none focus:border-indigo-500"
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OS 3 PILARES PERSONALIZADOS PARA A TAREFA -->
+                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-stone-200/80 dark:border-zinc-800">
+                        <span class="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-zinc-400">
+                            Engrenagem montada para esta tarefa
+                        </span>
+                        <button
+                            id="btn-variar-plano"
+                            type="button"
+                            class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer flex items-center gap-1"
+                        >
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                            </svg>
+                            Gerar abordagem diferente
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+                        <!-- Sugestão 1: Operações Motivadoras -->
+                        <div class="rounded-2xl p-5 bg-amber-50/80 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-800/40 flex flex-col justify-between gap-3">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500 text-white">1. OPERAÇÃO MOTIVADORA</span>
+                                </div>
+                                <h3 class="font-bold text-base text-amber-950 dark:text-amber-200">Prepare o ambiente agora</h3>
+                                <ul id="lista-operacoes" class="space-y-2.5 text-xs sm:text-sm text-amber-950/85 dark:text-amber-100/85 leading-relaxed"></ul>
+                            </div>
+                        </div>
+
+                        <!-- Sugestão 2: Ação Calibrada -->
+                        <div class="rounded-2xl p-5 bg-indigo-50/80 dark:bg-indigo-950/25 border border-indigo-200/80 dark:border-indigo-800/40 flex flex-col justify-between gap-3">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white">2. AÇÃO CALIBRADA</span>
+                                </div>
+                                <h3 class="font-bold text-base text-indigo-950 dark:text-indigo-200">Seu primeiro passo exato</h3>
+                                <div id="box-acao-calibrada" class="space-y-2.5 text-xs sm:text-sm text-indigo-950/85 dark:text-indigo-100/85 leading-relaxed"></div>
+                            </div>
+                        </div>
+
+                        <!-- Sugestão 3: Reforço Imediato -->
+                        <div class="rounded-2xl p-5 bg-emerald-50/80 dark:bg-emerald-950/25 border border-emerald-200/80 dark:border-emerald-800/40 flex flex-col justify-between gap-3">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600 text-white">3. REFORÇO IMEDIATO</span>
+                                </div>
+                                <h3 class="font-bold text-base text-emerald-950 dark:text-emerald-200">Como fechar com "Accepted"</h3>
+                                <ul id="lista-reforcos" class="space-y-2.5 text-xs sm:text-sm text-emerald-950/85 dark:text-emerald-100/85 leading-relaxed"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Caixa Conversacional: Afinar plano com a IA (como no chat) -->
+                    <div class="pt-4 border-t border-stone-200/80 dark:border-zinc-800 space-y-2">
+                        <label for="input-ajuste-ia" class="text-xs font-bold text-stone-600 dark:text-zinc-300 flex items-center gap-1.5">
+                            <span>💬</span>
+                            <span>Quer afinar essas sugestões como se estivesse no chat?</span>
+                        </label>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input
+                                id="input-ajuste-ia"
+                                type="text"
+                                maxlength="180"
+                                placeholder="Ex: Estou travado na primeira frase, quero focar em anúncios de Instagram, só tenho o celular..."
+                                class="flex-1 rounded-2xl bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-800 focus:border-indigo-500 px-4 py-2.5 text-xs sm:text-sm text-stone-900 dark:text-white placeholder-stone-400 dark:placeholder-zinc-500 focus:outline-none"
+                            >
+                            <button
+                                id="btn-enviar-ajuste"
+                                type="button"
+                                class="px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer shrink-0"
+                            >
+                                Afinar com IA ✨
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ARENA DE SPRINT FECHADO PERSONALIZADA À TAREFA -->
+                <div id="arena" class="rounded-3xl bg-gradient-to-br from-indigo-600 to-violet-700 dark:from-indigo-900 dark:to-zinc-900 text-white p-5 sm:p-8 shadow-lg border border-indigo-500/30">
+                    <div class="flex flex-col lg:flex-row gap-6 lg:items-center justify-between">
+                        <!-- Coluna Esquerda: Desafios Personalizados para a Tarefa -->
+                        <div class="flex-1 space-y-4">
+                            <div>
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-200 mb-1">
+                                    Sprint Fechado • Personalizado para sua tarefa
+                                </span>
+                                <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+                                    Escolha o ângulo do sprint e dê Play
+                                </h3>
+                            </div>
+
+                            <!-- Caixa do Desafio Personalizado Atual -->
+                            <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 p-4 sm:p-5 space-y-3">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <span id="tag-desafio" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/20 text-white">
+                                        Desafio 1/4
+                                    </span>
+                                    <button
+                                        id="btn-sortear"
+                                        type="button"
+                                        class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 transition-colors cursor-pointer flex items-center gap-1.5"
+                                    >
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                                        </svg>
+                                        Outro ângulo para esta tarefa
+                                    </button>
+                                </div>
+
+                                <div class="space-y-1.5">
+                                    <h4 id="titulo-desafio" class="text-base sm:text-lg font-bold leading-snug"></h4>
+                                    <p id="detalhe-desafio" class="text-xs sm:text-sm text-indigo-100/90 leading-relaxed"></p>
+                                </div>
+
+                                <!-- Lembrete rápido da meta de entrega do sprint -->
+                                <div id="meta-entrega-sprint" class="pt-2.5 border-t border-white/15 text-xs font-semibold text-emerald-200 flex items-start gap-2">
+                                    <span aria-hidden="true">🎯</span>
+                                    <span id="texto-meta-entrega"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Coluna Direita: Cronômetro Visual + Botão de Vitória -->
+                        <div class="w-full lg:w-80 rounded-2xl bg-black/25 border border-white/15 p-5 flex flex-col items-center text-center space-y-4 shrink-0">
+                            <!-- Seletor Rápido de Duração -->
+                            <div class="flex items-center gap-1.5 bg-white/10 p-1 rounded-xl w-full">
+                                <button type="button" data-min="15" class="btn-tempo flex-1 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer">15 min</button>
+                                <button type="button" data-min="25" class="btn-tempo flex-1 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer">25 min</button>
+                                <button type="button" data-min="40" class="btn-tempo flex-1 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer">40 min</button>
+                            </div>
+
+                            <!-- Display do Relógio -->
+                            <div id="display-timer" class="text-5xl font-extrabold tracking-tight tabular-nums">
+                                25:00
+                            </div>
+
+                            <!-- Barra de Progresso -->
+                            <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden">
+                                <div id="barra-progresso" class="h-full bg-emerald-400 transition-all duration-500 rounded-full" style="width: 0%"></div>
+                            </div>
+
+                            <!-- Controles do Cronômetro -->
+                            <div class="flex items-center gap-2 w-full">
+                                <button
+                                    id="btn-iniciar"
+                                    type="button"
+                                    class="flex-1 py-3 px-4 rounded-xl bg-white text-indigo-700 font-bold text-sm hover:bg-indigo-50 transition-colors cursor-pointer shadow-sm"
+                                >
+                                    Iniciar
+                                </button>
+                                <button
+                                    id="btn-resetar"
+                                    type="button"
+                                    aria-label="Reiniciar cronômetro"
+                                    title="Reiniciar"
+                                    class="p-3 rounded-xl bg-white/15 hover:bg-white/25 text-white transition-colors cursor-pointer"
+                                >
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9"/>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <!-- Botão de Reforço Imediato ("Accepted") -->
+                            <button
+                                id="btn-concluir"
+                                type="button"
+                                class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-extrabold text-xs uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-2"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                Entreguei! Marcar "Accepted"
+                            </button>
+
+                            <!-- Mensagem Inline de Vitória -->
+                            <div id="feedback-vitoria" class="hidden w-full rounded-xl bg-emerald-500/20 border border-emerald-400/40 px-3 py-2 text-xs font-semibold text-emerald-200">
+                                ACCEPTED! Reforço registrado.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: HISTÓRICO DE VITÓRIAS DE HOJE -->
+        <section id="historico-vitorias" aria-labelledby="titulo-vitorias" class="scroll-mt-28 rounded-3xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 p-5 sm:p-7 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                        Reforço Visual Imediato
+                    </span>
+                    <h2 id="titulo-vitorias" class="text-lg sm:text-xl font-extrabold tracking-tight">
+                        Vitórias registradas hoje
+                    </h2>
+                </div>
+                <span id="resumo-placar" class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300">
+                    0 hoje • 0 total
+                </span>
+            </div>
+            <div id="lista-vitorias-hoje" class="space-y-2.5"></div>
+        </section>
+
+        <!-- SEÇÃO: ANTÍDOTO CONTRA TRAVAMENTOS & REGRA DA ÁGUA -->
+        <section id="antidoto" aria-labelledby="titulo-antidoto" class="scroll-mt-28 rounded-3xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 p-5 sm:p-7 shadow-sm space-y-5">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">
+                    Lembrete Rápido da Análise do Comportamento
+                </span>
+                <h2 id="titulo-antidoto" class="text-lg sm:text-xl font-extrabold tracking-tight">
+                    Antídoto contra travamentos & Regra da Água
+                </h2>
+            </div>
+
+            <!-- Regra da Água -->
+            <div class="rounded-2xl bg-sky-50/80 dark:bg-sky-950/25 border border-sky-200/80 dark:border-sky-800/40 p-4 flex items-start gap-3">
+                <span class="text-xl shrink-0 mt-0.5" aria-hidden="true">💧</span>
+                <p class="text-xs sm:text-sm text-sky-950 dark:text-sky-100 leading-relaxed">
+                    <strong>Regra da Água:</strong> Depois de correr 5 km, água vale ouro; depois de beber 1 litro, quase nada. Nos dias sem treinamento ou prazo externo, você não ficou "devagar" por falta de talento — só faltou criar os <strong>4 gatilhos</strong> certos para aumentar o valor da tarefa agora.
+                </p>
+            </div>
+
+            <!-- Trocas Rápidas -->
+            <div class="space-y-2.5">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-stone-50 dark:bg-zinc-800/50 border border-stone-200/70 dark:border-zinc-800 text-xs sm:text-sm">
+                    <div class="flex items-start gap-2 text-stone-600 dark:text-zinc-400">
+                        <span class="font-bold text-rose-500">✕</span>
+                        <span>"Queria ter motivação constante sem depender de nada."</span>
+                    </div>
+                    <div class="flex items-start gap-2 font-medium text-stone-900 dark:text-zinc-100">
+                        <span class="font-bold text-emerald-500">✓</span>
+                        <span>"Motivação flutua mesmo. Meu papel é ajustar o ambiente e calibrar o passo."</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-stone-50 dark:bg-zinc-800/50 border border-stone-200/70 dark:border-zinc-800 text-xs sm:text-sm">
+                    <div class="flex items-start gap-2 text-stone-600 dark:text-zinc-400">
+                        <span class="font-bold text-rose-500">✕</span>
+                        <span>"Estou devagar hoje, melhor esperar render 2 horas amanhã."</span>
+                    </div>
+                    <div class="flex items-start gap-2 font-medium text-stone-900 dark:text-zinc-100">
+                        <span class="font-bold text-emerald-500">✓</span>
+                        <span>"Dia devagar pede bloco de <strong>15 min</strong> e entrega pequena para manter o ritmo vivo."</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rodapé -->
+        <footer class="text-center pb-8 pt-2 space-y-1 text-xs text-stone-500 dark:text-zinc-500">
+            <p>Baseado na Análise do Comportamento (Dr. Mateus Brasileiro) • Feito para consulta rápida no dia a dia.</p>
+            <p class="opacity-75">Dica: no celular, use "Adicionar à tela inicial" para abrir como aplicativo.</p>
+        </footer>
+    </main>
+
+    <!-- Modal Opcional para Configurar Chave da IA (necessário apenas ao hospedar fora do Preview, ex: GitHub Pages) -->
+    <div id="modal-config-ia" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-ia">
+        <div class="w-full max-w-md rounded-3xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 p-6 shadow-2xl space-y-4">
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Personalização Real</span>
+                    <h3 id="titulo-modal-ia" class="text-lg font-extrabold tracking-tight">Configuração da IA (Gemini)</h3>
+                </div>
+                <button id="btn-fechar-modal-ia" type="button" aria-label="Fechar" class="p-1.5 rounded-xl hover:bg-stone-100 dark:hover:bg-zinc-800 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <p class="text-xs sm:text-sm text-stone-600 dark:text-zinc-300 leading-relaxed">
+                Aqui no <strong>Preview</strong>, a IA funciona automaticamente sem precisar configurar nada.
+                Se você subir este site para o <strong>GitHub Pages</strong>, cole abaixo uma chave gratuita do Google AI Studio para manter as sugestões inteligentes funcionando lá também (ela fica só no seu navegador, sem ir para o código do GitHub).
+            </p>
+
+            <div class="space-y-2">
+                <label for="input-chave-ia" class="block text-xs font-bold text-stone-700 dark:text-zinc-300">
+                    Chave da API Gemini (opcional)
+                </label>
+                <input
+                    id="input-chave-ia"
+                    type="password"
+                    autocomplete="off"
+                    placeholder="AIza..."
+                    class="w-full rounded-xl bg-stone-50 dark:bg-zinc-950 border border-stone-200 dark:border-zinc-700 px-3.5 py-2.5 text-sm focus:outline-none focus:border-indigo-500"
+                >
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button id="btn-limpar-chave-ia" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-stone-500 hover:bg-stone-100 dark:hover:bg-zinc-800 cursor-pointer">
+                    Limpar
+                </button>
+                <button id="btn-salvar-chave-ia" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer">
+                    Aplicar nesta sessão
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Aviso Flutuante (Toast) para feedbacks sem usar alert() -->
+    <div
+        id="toast-aviso"
+        role="status"
+        aria-live="polite"
+        class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-stone-900 dark:bg-white text-white dark:text-stone-900 text-xs sm:text-sm font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2"
+    >
+        Link copiado!
+    </div>
+
+    <!-- Script Completo do Assistente Interativo de Motivação -->
+    <script>
+        const TITULO_PADRAO = 'Guia Visual de Motivação — Publicidade & Comportamento';
+        const CHAVE_STORAGE = 'guia_motivacao_assistente_v3';
+
+        /**
+         * Metadados dos 3 níveis de energia
+         */
+        const INFO_ENERGIA = {
+            devagar: {
+                nome: '🐢 Energia Devagar',
+                tempoPadrao: 15,
+                badgeClasse: 'bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300',
+                resumo: 'Passo minúsculo para quebrar a inércia sem cobrança pesada.'
+            },
+            comum: {
+                nome: '⚡ Energia Comum',
+                tempoPadrao: 25,
+                badgeClasse: 'bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300',
+                resumo: 'Ritmo de jogo: recorte claro + entrega visível ao final.'
+            },
+            alta: {
+                nome: '🔥 Energia Alta',
+                tempoPadrao: 40,
+                badgeClasse: 'bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300',
+                resumo: 'Aproveite o embalo para uma entrega forte e deixe o amanhã engatilhado.'
+            }
+        };
+
+        /**
+         * Dicionário para classificar automaticamente o tipo de tarefa digitada
+         */
+        const CATEGORIAS = [
+            {
+                id: 'criacao',
+                rotulo: 'Criação / Publicidade',
+                palavras: ['anuncio', 'campanha', 'copy', 'titulo', 'headline', 'post', 'carrossel', 'legenda', 'design', 'arte', 'criativo', 'briefing', 'ideia', 'marca', 'slogan', 'video', 'reels', 'tiktok', 'conteudo', 'publicidade', 'roteiro', 'banner', 'trafego', 'social']
+            },
+            {
+                id: 'estudo',
+                rotulo: 'Estudo / Treinamento',
+                palavras: ['estudar', 'treinamento', 'curso', 'aula', 'ler', 'leitura', 'livro', 'resumo', 'anotacao', 'anotacoes', 'revisar', 'aprender', 'prova', 'pesquisa', 'analisar', 'dissecar', 'python', 'codigo', 'programar', 'ingles', 'exercicio']
+            },
+            {
+                id: 'portfolio',
+                rotulo: 'Carreira / Portfólio',
+                palavras: ['portfolio', 'curriculo', 'linkedin', 'case', 'apresentacao', 'slide', 'entrevista', 'vaga', 'projeto', 'site', 'cliente', 'proposta', 'github']
+            },
+            {
+                id: 'organizacao',
+                rotulo: 'Rotina / Organização',
+                palavras: ['organizar', 'planejar', 'agenda', 'planilha', 'email', 'responder', 'mensagem', 'limpar', 'arrumar', 'pagar', 'resolver', 'lista', 'rotina', 'relatorio', 'financeiro', 'demanda', 'pendencia']
+            }
+        ];
+
+        // Estado global da aplicação
+        let estado = {
+            etapa: 1,
+            tarefa: '',
+            energia: 'comum',
+            gatilhos: {
+                tempo: '25', // '15' | '25' | '40'
+                motivoTempo: '',
+                feedback: '',
+                social: '',
+                ritual: ''
+            },
+            gatilhosProntos: {
+                tempo: false,
+                feedback: false,
+                social: false,
+                ritual: false
+            },
+            gatilhosEditadosManualmente: false,
+            variacaoPlano: 0,
+            indiceDesafio: 0,
+            sprintsHoje: 0,
+            sprintsTotal: 0,
+            somAtivo: true,
+            vitoriasHoje: [] // { tarefa, minutos, hora, energia }
+        };
+
+        let desafiosAtuais = [];
+        let minutosSelecionados = 25;
+        let segundosRestantes = 25 * 60;
+        let intervaloTimer = null;
+        let rodando = false;
+        let timeoutToast = null;
+        let chaveApiSessao = '';
+        let ultimoPlanoIA = null;
+        let gerandoIA = false;
+
+        // Referências do DOM
+        const tela1 = document.getElementById('tela-1');
+        const tela2 = document.getElementById('tela-2');
+        const tela3 = document.getElementById('tela-3');
+        const stepPills = document.querySelectorAll('.step-pill');
+
+        const inputTarefa = document.getElementById('input-tarefa');
+        const btnsExemplo = document.querySelectorAll('.btn-exemplo');
+        const btnLimparForm = document.getElementById('btn-limpar-form');
+        const btnProximoEnergia = document.getElementById('btn-proximo-energia');
+
+        const resumoTarefaEtapa2 = document.getElementById('resumo-tarefa-etapa2');
+        const cardsEnergia = document.querySelectorAll('.card-energia');
+        const btnVoltarEtapa1 = document.getElementById('btn-voltar-etapa1');
+        const btnVoltarEtapa1Rodape = document.getElementById('btn-voltar-etapa1-rodape');
+        const btnGerarPlano = document.getElementById('btn-gerar-plano');
+
+        const estadoCarregandoIA = document.getElementById('estado-carregando-ia');
+        const tituloCarregandoIA = document.getElementById('titulo-carregando-ia');
+        const conteudoPlanoIA = document.getElementById('conteudo-plano-ia');
+        const avisoModoOffline = document.getElementById('aviso-modo-offline');
+        const btnAbrirConfigAviso = document.getElementById('btn-abrir-config-aviso');
+        const badgeOrigemPlano = document.getElementById('badge-origem-plano');
+        const diagnosticoIA = document.getElementById('diagnostico-ia');
+        const inputAjusteIA = document.getElementById('input-ajuste-ia');
+        const btnEnviarAjuste = document.getElementById('btn-enviar-ajuste');
+
+        // Referências dos 4 Gatilhos Auto-preenchidos na Etapa 3
+        const badgeGatilhosCheck = document.getElementById('badge-gatilhos-check');
+        const btnRecalibrarGatilhos = document.getElementById('btn-recalibrar-gatilhos');
+        const missaoEspecificaTexto = document.getElementById('missao-especifica-texto');
+        const btnsGatilhoTempo = document.querySelectorAll('.btn-g-tempo');
+        const motivoGTempo = document.getElementById('motivo-g-tempo');
+        const inputGFeedback = document.getElementById('input-g-feedback');
+        const inputGSocial = document.getElementById('input-g-social');
+        const inputGRitual = document.getElementById('input-g-ritual');
+        const btnsCheckGatilho = document.querySelectorAll('.btn-check-gatilho');
+
+        const btnConfigIA = document.getElementById('btn-config-ia');
+        const modalConfigIA = document.getElementById('modal-config-ia');
+        const btnFecharModalIA = document.getElementById('btn-fechar-modal-ia');
+        const inputChaveIA = document.getElementById('input-chave-ia');
+        const btnSalvarChaveIA = document.getElementById('btn-salvar-chave-ia');
+        const btnLimparChaveIA = document.getElementById('btn-limpar-chave-ia');
+
+        const badgeEnergiaPlano = document.getElementById('badge-energia-plano');
+        const badgeCategoriaPlano = document.getElementById('badge-categoria-plano');
+        const tituloTarefaPlano = document.getElementById('titulo-tarefa-plano');
+        const btnTrocarEnergia = document.getElementById('btn-trocar-energia');
+        const btnNovaTarefa = document.getElementById('btn-nova-tarefa');
+        const btnVariarPlano = document.getElementById('btn-variar-plano');
+        const listaOperacoes = document.getElementById('lista-operacoes');
+        const boxAcaoCalibrada = document.getElementById('box-acao-calibrada');
+        const listaReforcos = document.getElementById('lista-reforcos');
+
+        const tagDesafio = document.getElementById('tag-desafio');
+        const tituloDesafio = document.getElementById('titulo-desafio');
+        const detalheDesafio = document.getElementById('detalhe-desafio');
+        const textoMetaEntrega = document.getElementById('texto-meta-entrega');
+        const btnSortear = document.getElementById('btn-sortear');
+
+        const botoesTempo = document.querySelectorAll('.btn-tempo');
+        const displayTimer = document.getElementById('display-timer');
+        const barraProgresso = document.getElementById('barra-progresso');
+        const btnIniciar = document.getElementById('btn-iniciar');
+        const btnResetar = document.getElementById('btn-resetar');
+        const btnConcluir = document.getElementById('btn-concluir');
+        const feedbackVitoria = document.getElementById('feedback-vitoria');
+
+        const contadorSprints = document.getElementById('contador-sprints');
+        const contadorTotal = document.getElementById('contador-total');
+        const contadorSprintsMobile = document.getElementById('contador-sprints-mobile');
+        const contadorTotalMobile = document.getElementById('contador-total-mobile');
+        const badgeVitorias = document.getElementById('badge-vitorias');
+        const resumoPlacar = document.getElementById('resumo-placar');
+        const listaVitoriasHoje = document.getElementById('lista-vitorias-hoje');
+
+        const btnCopiarLink = document.getElementById('btn-copiar-link');
+        const btnSom = document.getElementById('btn-som');
+        const iconeSomOn = document.getElementById('icone-som-on');
+        const iconeSomOff = document.getElementById('icone-som-off');
+        const btnTema = document.getElementById('btn-tema');
+        const iconeSol = document.getElementById('icone-sol');
+        const iconeLua = document.getElementById('icone-lua');
+        const toastAviso = document.getElementById('toast-aviso');
+
+        /**
+         * Protege contra HTML inesperado ao exibir texto digitado pelo usuário
+         */
+        function escaparHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        /**
+         * Remove acentos e deixa minúsculo para detectar o contexto da tarefa
+         */
+        function normalizarTexto(str) {
+            return String(str || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '');
+        }
+
+        /**
+         * Classifica a tarefa digitada para gerar sugestões muito mais assertivas
+         */
+        function detectarCategoria(tarefa) {
+            const norm = normalizarTexto(tarefa);
+            for (const cat of CATEGORIAS) {
+                if (cat.palavras.some((p) => norm.includes(p))) {
+                    return cat;
+                }
+            }
+            return { id: 'geral', rotulo: 'Foco Geral' };
+        }
+
+        /**
+         * Exibe aviso flutuante (substitui alert())
+         */
+        function mostrarToast(mensagem) {
+            toastAviso.textContent = mensagem;
+            toastAviso.classList.remove('opacity-0', 'translate-y-2');
+            toastAviso.classList.add('opacity-100', 'translate-y-0');
+
+            if (timeoutToast) clearTimeout(timeoutToast);
+            timeoutToast = setTimeout(() => {
+                toastAviso.classList.add('opacity-0', 'translate-y-2');
+                toastAviso.classList.remove('opacity-100', 'translate-y-0');
+            }, 2600);
+        }
+
+        /**
+         * Toca acorde suave de conclusão usando Web Audio API
+         */
+        function tocarSomVitoria() {
+            if (!estado.somAtivo) return;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const notas = [523.25, 659.25, 783.99];
+                const agora = ctx.currentTime;
+
+                notas.forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const ganho = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, agora + i * 0.09);
+                    ganho.gain.setValueAtTime(0.001, agora + i * 0.09);
+                    ganho.gain.exponentialRampToValueAtTime(0.12, agora + i * 0.09 + 0.03);
+                    ganho.gain.exponentialRampToValueAtTime(0.001, agora + i * 0.09 + 0.42);
+                    osc.connect(ganho);
+                    ganho.connect(ctx.destination);
+                    osc.start(agora + i * 0.09);
+                    osc.stop(agora + i * 0.09 + 0.45);
+                });
+            } catch (erro) {
+                console.warn('Áudio indisponível:', erro);
+            }
+        }
+
+        /**
+         * Carrega e salva estado no navegador
+         */
+        function carregarEstadoLocal() {
+            try {
+                const hoje = new Date().toISOString().slice(0, 10);
+                const salvo = JSON.parse(localStorage.getItem(CHAVE_STORAGE) || '{}');
+
+                estado.sprintsTotal = Number(salvo.sprintsTotal) || 0;
+                if (typeof salvo.somAtivo === 'boolean') estado.somAtivo = salvo.somAtivo;
+                if (typeof salvo.tarefa === 'string') estado.tarefa = salvo.tarefa;
+                if (['devagar', 'comum', 'alta'].includes(salvo.energia)) estado.energia = salvo.energia;
+
+                if (salvo.data === hoje) {
+                    estado.sprintsHoje = Number(salvo.sprintsHoje) || 0;
+                    if (Array.isArray(salvo.vitoriasHoje)) {
+                        estado.vitoriasHoje = salvo.vitoriasHoje;
+                    }
+                }
+
+                const temaSalvo = localStorage.getItem('guia_motivacao_tema');
+                if (temaSalvo === 'dark' || (!temaSalvo && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (erro) {
+                console.warn('Armazenamento local indisponível:', erro);
+            }
+
+            // Sincroniza input inicial com o estado carregado
+            inputTarefa.value = estado.tarefa;
+
+            atualizarIconeTema();
+            atualizarIconeSom();
+            atualizarCardsEnergia();
+            atualizarPlacarEVitorias();
+        }
+
+        function salvarEstadoLocal() {
+            try {
+                const hoje = new Date().toISOString().slice(0, 10);
+                localStorage.setItem(CHAVE_STORAGE, JSON.stringify({
+                    data: hoje,
+                    tarefa: estado.tarefa,
+                    energia: estado.energia,
+                    gatilhos: estado.gatilhos,
+                    sprintsHoje: estado.sprintsHoje,
+                    sprintsTotal: estado.sprintsTotal,
+                    somAtivo: estado.somAtivo,
+                    vitoriasHoje: estado.vitoriasHoje
+                }));
+            } catch (erro) {
+                console.warn('Não foi possível salvar localmente:', erro);
+            }
+        }
+
+        /**
+         * Copia a URL atual do site usando document.execCommand('copy')
+         */
+        function copiarLinkAtual() {
+            try {
+                const campoTemp = document.createElement('textarea');
+                campoTemp.value = window.location.href;
+                campoTemp.setAttribute('readonly', '');
+                campoTemp.style.position = 'fixed';
+                campoTemp.style.opacity = '0';
+                document.body.appendChild(campoTemp);
+                campoTemp.select();
+                const copiado = document.execCommand('copy');
+                document.body.removeChild(campoTemp);
+                mostrarToast(copiado ? 'Link do site copiado!' : 'Copie o endereço na barra do navegador.');
+            } catch (erro) {
+                mostrarToast('Não foi possível copiar automaticamente.');
+            }
+        }
+
+        function alternarSom() {
+            estado.somAtivo = !estado.somAtivo;
+            atualizarIconeSom();
+            salvarEstadoLocal();
+            mostrarToast(estado.somAtivo ? 'Som de conclusão ativado' : 'Som silenciado');
+        }
+
+        function atualizarIconeSom() {
+            iconeSomOn.classList.toggle('hidden', !estado.somAtivo);
+            iconeSomOff.classList.toggle('hidden', estado.somAtivo);
+        }
+
+        function alternarTema() {
+            document.documentElement.classList.toggle('dark');
+            const escuro = document.documentElement.classList.contains('dark');
+            try {
+                localStorage.setItem('guia_motivacao_tema', escuro ? 'dark' : 'light');
+            } catch (erro) {
+                console.warn('Erro ao salvar tema:', erro);
+            }
+            atualizarIconeTema();
+        }
+
+        function atualizarIconeTema() {
+            const escuro = document.documentElement.classList.contains('dark');
+            iconeSol.classList.toggle('hidden', !escuro);
+            iconeLua.classList.toggle('hidden', escuro);
+        }
+
+        /**
+         * Navegação entre as 3 telas do Assistente
+         */
+        function irParaEtapa(numero, rolarSuave = true) {
+            // Valida se há tarefa antes de avançar da etapa 1
+            if (numero > 1 && !estado.tarefa.trim()) {
+                mostrarToast('Escreva primeiro qual tarefa você quer fazer!');
+                inputTarefa.focus();
+                return;
+            }
+
+            estado.etapa = numero;
+            tela1.classList.toggle('hidden', numero !== 1);
+            tela2.classList.toggle('hidden', numero !== 2);
+            tela3.classList.toggle('hidden', numero !== 3);
+
+            // Atualiza o Stepper visual
+            stepPills.forEach((pill) => {
+                const n = Number(pill.dataset.irEtapa);
+                const numEl = pill.querySelector('.step-num');
+                if (n === numero) {
+                    pill.className = 'step-pill flex items-center justify-center sm:justify-start gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition-all cursor-pointer';
+                    numEl.className = 'step-num w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 bg-white text-indigo-700';
+                } else if (n < numero) {
+                    pill.className = 'step-pill flex items-center justify-center sm:justify-start gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/50 transition-all cursor-pointer';
+                    numEl.className = 'step-num w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 bg-emerald-500 text-white';
+                } else {
+                    pill.className = 'step-pill flex items-center justify-center sm:justify-start gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-stone-100 dark:bg-zinc-800/70 text-stone-500 dark:text-zinc-400 hover:bg-stone-200/70 dark:hover:bg-zinc-800 transition-all cursor-pointer';
+                    numEl.className = 'step-num w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 bg-stone-300 dark:bg-zinc-700 text-stone-700 dark:text-zinc-300';
+                }
+            });
+
+            if (numero === 2) {
+                resumoTarefaEtapa2.textContent = estado.tarefa.trim();
+                atualizarCardsEnergia();
+            }
+
+            if (numero === 3) {
+                resetarChecklistGatilhos();
+                gerarPlanoComIA('', false, false);
+            }
+
+            if (rolarSuave) {
+                document.getElementById('assistente').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        /**
+         * Reseta os checks dos 4 gatilhos quando um novo plano é montado
+         */
+        function resetarChecklistGatilhos() {
+            estado.gatilhosProntos = { tempo: false, feedback: false, social: false, ritual: false };
+            estado.gatilhosEditadosManualmente = false;
+            btnRecalibrarGatilhos.classList.add('hidden');
+            atualizarVisualChecklistGatilhos();
+        }
+
+        /**
+         * Sincroniza os 4 campos de gatilho, botões de tempo e o texto da Missão Específica na Etapa 3
+         */
+        function renderizarGatilhosAuto() {
+            inputGFeedback.value = estado.gatilhos.feedback || '';
+            inputGSocial.value = estado.gatilhos.social || '';
+            inputGRitual.value = estado.gatilhos.ritual || '';
+            motivoGTempo.textContent = estado.gatilhos.motivoTempo || `Bloco calibrado para sua energia (${estado.gatilhos.tempo} min).`;
+            atualizarBotoesGatilhoTempo();
+            atualizarTextoMissaoEspecifica();
+            atualizarVisualChecklistGatilhos();
+        }
+
+        /**
+         * Atualiza os botões do Gatilho 1 (Tempo) na Etapa 3
+         */
+        function atualizarBotoesGatilhoTempo() {
+            btnsGatilhoTempo.forEach((btn) => {
+                const ativo = btn.dataset.gatilhoTempo === String(estado.gatilhos.tempo);
+                if (ativo) {
+                    btn.className = 'btn-g-tempo py-1.5 px-2 rounded-xl text-xs font-bold border border-indigo-600 bg-indigo-600 text-white transition-colors cursor-pointer';
+                } else {
+                    btn.className = 'btn-g-tempo py-1.5 px-2 rounded-xl text-xs font-bold border border-stone-200 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-950 text-stone-600 dark:text-zinc-300 hover:border-indigo-400 transition-colors cursor-pointer';
+                }
+            });
+        }
+
+        /**
+         * Monta a frase completa da Missão Específica combinando Tarefa + os 4 Gatilhos preenchidos
+         */
+        function atualizarTextoMissaoEspecifica() {
+            const t = estado.tarefa.trim();
+            const { tempo, feedback, social, ritual } = estado.gatilhos;
+            const partes = [`"${t}"`];
+            if (tempo) partes.push(`em ${tempo} min fechados`);
+            if (feedback && feedback.trim()) partes.push(`entregando: ${feedback.trim()}`);
+            if (social && social.trim()) partes.push(`mostrando para: ${social.trim()}`);
+            if (ritual && ritual.trim()) partes.push(`com ritual: ${ritual.trim()}`);
+            missaoEspecificaTexto.textContent = partes.join(' • ');
+        }
+
+        /**
+         * Atualiza o estado visual dos botões "Marcar pronto" em cada um dos 4 gatilhos
+         */
+        function atualizarVisualChecklistGatilhos() {
+            let prontos = 0;
+            btnsCheckGatilho.forEach((btn) => {
+                const chave = btn.dataset.checkGatilho;
+                const ativo = Boolean(estado.gatilhosProntos[chave]);
+                if (ativo) prontos++;
+
+                const card = document.querySelector(`[data-card-gatilho="${chave}"]`);
+                if (ativo) {
+                    btn.textContent = '✓ Pronto';
+                    btn.className = 'btn-check-gatilho px-2.5 py-1 rounded-lg text-[11px] font-bold border border-emerald-500 bg-emerald-500 text-white transition-colors cursor-pointer';
+                    if (card) {
+                        card.classList.add('border-emerald-400', 'dark:border-emerald-600', 'bg-emerald-50/40', 'dark:bg-emerald-950/20');
+                        card.classList.remove('border-stone-200', 'dark:border-zinc-800');
+                    }
+                } else {
+                    btn.textContent = 'Marcar pronto';
+                    btn.className = 'btn-check-gatilho px-2.5 py-1 rounded-lg text-[11px] font-bold border border-stone-200 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-800 text-stone-600 dark:text-zinc-300 hover:border-emerald-400 transition-colors cursor-pointer';
+                    if (card) {
+                        card.classList.remove('border-emerald-400', 'dark:border-emerald-600', 'bg-emerald-50/40', 'dark:bg-emerald-950/20');
+                        card.classList.add('border-stone-200', 'dark:border-zinc-800');
+                    }
+                }
+            });
+
+            badgeGatilhosCheck.textContent = prontos === 4 ? '4/4 prontos — só dar Play!' : `${prontos}/4 prontos`;
+        }
+
+        /**
+         * Atualiza visual dos 3 cartões de energia na Etapa 2
+         */
+        function atualizarCardsEnergia() {
+            cardsEnergia.forEach((card) => {
+                const ativo = card.dataset.energia === estado.energia;
+                if (ativo) {
+                    card.className = 'card-energia text-left p-5 rounded-2xl border-2 border-indigo-600 dark:border-indigo-400 bg-indigo-50/70 dark:bg-indigo-950/40 text-stone-900 dark:text-white shadow-md transition-all cursor-pointer flex flex-col justify-between gap-4 ring-2 ring-indigo-500/20';
+                } else {
+                    card.className = 'card-energia text-left p-5 rounded-2xl border-2 border-stone-200 dark:border-zinc-800 bg-stone-50/60 dark:bg-zinc-950/60 text-stone-600 dark:text-zinc-400 hover:border-stone-300 dark:hover:border-zinc-700 transition-all cursor-pointer flex flex-col justify-between gap-4';
+                }
+            });
+        }
+
+        /**
+         * MOTOR RESERVA (OFFLINE/LOCAL):
+         * Preenche automaticamente os 4 gatilhos + plano + desafios caso a IA esteja indisponível.
+         */
+        function gerarRecomendacoesPersonalizadas(respeitarGatilhosAtuais = false) {
+            const tarefa = estado.tarefa.trim();
+            const cat = detectarCategoria(tarefa);
+            const energia = estado.energia;
+            const tempoAlvo = respeitarGatilhosAtuais && [15, 25, 40].includes(Number(estado.gatilhos.tempo))
+                ? Number(estado.gatilhos.tempo)
+                : INFO_ENERGIA[energia].tempoPadrao;
+            const v = estado.variacaoPlano % 2;
+
+            // Sugestões automáticas dos 4 gatilhos conforme categoria + energia
+            const entregasAuto = {
+                criacao: energia === 'devagar' ? `Rascunho bruto com 3 ideias iniciais para "${tarefa}"` : `1 versão apresentável + 3 variações de gancho para "${tarefa}"`,
+                estudo: energia === 'devagar' ? `Resumo de 3 tópicos práticos sobre "${tarefa}"` : `Mapa prático + 1 exemplo real aplicado de "${tarefa}"`,
+                portfolio: energia === 'devagar' ? `Esqueleto em 4 bullets (problema, ideia, ação, resultado) de "${tarefa}"` : `1 bloco completo pronto para revisão de "${tarefa}"`,
+                organizacao: energia === 'devagar' ? `Os 3 itens mais rápidos de "${tarefa}" resolvidos` : `Lista completa de "${tarefa}" zerada e priorizada`,
+                geral: energia === 'devagar' ? `Primeiros 10% visíveis concluídos de "${tarefa}"` : `1 entrega fechada e verificável de "${tarefa}"`
+            };
+
+            const socialAuto = {
+                criacao: 'Enviar o melhor rascunho para 1 colega de área opinar em 1 frase',
+                estudo: 'Compartilhar 1 insight prático com alguém do treinamento ou time',
+                portfolio: 'Pedir revisão de 30 segundos de um par ou mentor sobre a clareza',
+                organizacao: 'Avisar alguém próximo o horário exato em que você concluiu',
+                geral: 'Contar para 1 pessoa ou registrar seu avanço em um grupo/diário'
+            };
+
+            const ritualAuto = {
+                criacao: 'Playlist instrumental sem letra + fone + somente a aba da criação aberta',
+                estudo: 'Água ou café na mesa + caderno/bloco limpo ao lado para anotar à mão',
+                portfolio: 'Mesa organizada + celular fora de vista + cronômetro visível',
+                organizacao: 'Música animada de ritmo constante + modo "não perturbe" ligado',
+                geral: 'Bebida favorita na mesa + playlist de foco + celular longe por 1 bloco'
+            };
+
+            const gatilhosPreenchidos = {
+                tempoMinutos: tempoAlvo,
+                motivoTempo: energia === 'devagar'
+                    ? 'Bloco curto de 15 min para derrubar a resistência inicial.'
+                    : (energia === 'alta' ? 'Bloco de 40 min para aproveitar seu pico sem perder o foco.' : 'Bloco de 25 min estilo jogo com fim bem visível.'),
+                entregaVisivel: respeitarGatilhosAtuais && estado.gatilhos.feedback.trim() ? estado.gatilhos.feedback.trim() : entregasAuto[cat.id],
+                olharPares: respeitarGatilhosAtuais && estado.gatilhos.social.trim() ? estado.gatilhos.social.trim() : socialAuto[cat.id],
+                ritualSensorial: respeitarGatilhosAtuais && estado.gatilhos.ritual.trim() ? estado.gatilhos.ritual.trim() : ritualAuto[cat.id]
+            };
+
+            const tSafe = escaparHtml(tarefa);
+            const feedbackSafe = escaparHtml(gatilhosPreenchidos.entregaVisivel);
+            const socialSafe = escaparHtml(gatilhosPreenchidos.olharPares);
+            const ritualSafe = escaparHtml(gatilhosPreenchidos.ritualSensorial);
+
+            // --- 1. OPERAÇÕES MOTIVADORAS ---
+            const operacoes = [
+                `<strong>Ative seu ritual agora:</strong> prepare <em>${ritualSafe}</em> antes de começar "${tSafe}" para associar o início a prazer imediato.`,
+                `<strong>Compromisso social ativo:</strong> mantenha em mente o combinado de <em>${socialSafe}</em>. Saber que haverá troca real aumenta o valor da tarefa.`,
+                energia === 'devagar'
+                    ? `<strong>Regra da porta aberta (${tempoAlvo} min):</strong> quando o relógio zerar, você tem permissão total para parar. Isso elimina o peso mental.`
+                    : `<strong>Urgência saudável (${tempoAlvo} min):</strong> trate este bloco como um desafio fechado (tipo LeetCode) com começo e fim claros.`
+            ];
+
+            // --- 2. AÇÃO CALIBRADA ---
+            let acaoPrincipal = '';
+            if (energia === 'devagar') {
+                acaoPrincipal = v === 0
+                    ? `Zero perfeccionismo em <strong>"${tSafe}"</strong>: nos próximos ${tempoAlvo} min, foque só em produzir <em>${feedbackSafe}</em> para vencer a página em branco.`
+                    : `Comece pelo menor pedaço possível de <strong>"${tSafe}"</strong> e avance sem editar até completar <em>${feedbackSafe}</em>.`;
+            } else if (energia === 'comum') {
+                acaoPrincipal = `Divida os ${tempoAlvo} min de <strong>"${tSafe}"</strong> em dois tempos: 60% executando sem julgamento e 40% lapidando até fechar <em>${feedbackSafe}</em>.`;
+            } else {
+                acaoPrincipal = `Use o pico de energia em <strong>"${tSafe}"</strong> para entregar <em>${feedbackSafe}</em> com nível apresentável e já anotar o próximo passo de amanhã nos 3 min finais.`;
+            }
+
+            const dicaExtraAcao = `Meta do bloco: "${gatilhosPreenchidos.entregaVisivel}".`;
+
+            // --- 3. REFORÇO IMEDIATO ---
+            const reforcos = [
+                `<strong>Seu "Accepted" concreto:</strong> assim que fechar <em>${feedbackSafe}</em>, clique no botão verde abaixo para registrar sua vitória no placar.`,
+                `<strong>Dispare o reforço social:</strong> conclua executando seu gatilho — <em>${socialSafe}</em>.`,
+                `<strong>Micro-recompensa consciente:</strong> ao concluir o sprint, faça uma pausa real de 5 minutos longe da tela.`
+            ];
+
+            // --- 4. DESAFIOS PERSONALIZADOS PARA O SPRINT FECHADO ---
+            const desafios = [
+                {
+                    modoTag: 'Quebra de Inércia',
+                    titulo: `Versão Rascunho Rápido: "${tarefa}"`,
+                    detalhe: `Proibido buscar perfeição. Em ${tempoAlvo} min, destrave "${tarefa}" gerando uma primeira versão bruta e funcional do começo ao fim.`,
+                    meta: `Accepted = ${gatilhosPreenchidos.entregaVisivel}.`
+                },
+                {
+                    modoTag: 'Modo LeetCode',
+                    titulo: `Sprint Direto ao Ponto: "${tarefa}"`,
+                    detalhe: `Divida o tempo em duas metades: na primeira você executa o núcleo de "${tarefa}" sem editar; na segunda você revisa e deixa afiado.`,
+                    meta: `Accepted = ${gatilhosPreenchidos.entregaVisivel}.`
+                },
+                {
+                    modoTag: 'Cirurgia & Comparação',
+                    titulo: `Referência vs. Sua Versão em "${tarefa}"`,
+                    detalhe: `Separe 5 min para olhar 1 referência muito boa ligada a "${tarefa}", anote 2 técnicas que funcionam nela e aplique diretamente na sua entrega no resto do tempo.`,
+                    meta: `Accepted = sua versão melhorada com pelo menos 2 ajustes conscientes.`
+                },
+                {
+                    modoTag: 'Olhar de Pares',
+                    titulo: `Entrega Pronta para Mostrar: "${tarefa}"`,
+                    detalhe: `Produza um recorte fechado de "${tarefa}" pensando em executar logo depois: ${gatilhosPreenchidos.olharPares}.`,
+                    meta: `Accepted = entrega finalizada e pronta para compartilhar.`
+                }
+            ];
+
+            return { cat, tempoAlvo, gatilhosPreenchidos, operacoes, acaoPrincipal, dicaExtraAcao, reforcos, desafios };
+        }
+
+        /**
+         * Chama a API do Gemini com backoff exponencial (1s, 2s, 4s...) e retorno estruturado em JSON.
+         * Agora a IA também preenche automaticamente os 4 gatilhos específicos da tarefa!
+         */
+        async function chamarGeminiEstruturado(systemPrompt, userPrompt) {
+            const apiKey = chaveApiSessao || "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            categoria: { type: "STRING" },
+                            diagnosticoCurto: { type: "STRING" },
+                            gatilhosPreenchidos: {
+                                type: "OBJECT",
+                                properties: {
+                                    tempoMinutos: { type: "INTEGER" },
+                                    motivoTempo: { type: "STRING" },
+                                    entregaVisivel: { type: "STRING" },
+                                    olharPares: { type: "STRING" },
+                                    ritualSensorial: { type: "STRING" }
+                                },
+                                required: ["tempoMinutos", "motivoTempo", "entregaVisivel", "olharPares", "ritualSensorial"]
+                            },
+                            operacoesMotivadoras: {
+                                type: "ARRAY",
+                                items: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        titulo: { type: "STRING" },
+                                        descricao: { type: "STRING" }
+                                    },
+                                    required: ["titulo", "descricao"]
+                                }
+                            },
+                            acaoCalibrada: {
+                                type: "OBJECT",
+                                properties: {
+                                    passoExato: { type: "STRING" },
+                                    comoComecarEm2Min: { type: "STRING" },
+                                    regraDeOuro: { type: "STRING" }
+                                },
+                                required: ["passoExato", "comoComecarEm2Min", "regraDeOuro"]
+                            },
+                            reforcosImediatos: {
+                                type: "ARRAY",
+                                items: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        titulo: { type: "STRING" },
+                                        descricao: { type: "STRING" }
+                                    },
+                                    required: ["titulo", "descricao"]
+                                }
+                            },
+                            desafiosSprint: {
+                                type: "ARRAY",
+                                items: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        modoTag: { type: "STRING" },
+                                        titulo: { type: "STRING" },
+                                        detalhe: { type: "STRING" },
+                                        meta: { type: "STRING" }
+                                    },
+                                    required: ["modoTag", "titulo", "detalhe", "meta"]
+                                }
+                            }
+                        },
+                        required: [
+                            "categoria",
+                            "diagnosticoCurto",
+                            "gatilhosPreenchidos",
+                            "operacoesMotivadoras",
+                            "acaoCalibrada",
+                            "reforcosImediatos",
+                            "desafiosSprint"
+                        ]
+                    }
+                }
+            };
+
+            const atrasos = [1000, 2000, 4000];
+            for (let tentativa = 0; tentativa <= atrasos.length; tentativa++) {
+                try {
+                    const resposta = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (resposta.ok) {
+                        const resultado = await resposta.json();
+                        const textoJson = resultado?.candidates?.[0]?.content?.parts?.[0]?.text;
+                        if (textoJson) {
+                            return JSON.parse(textoJson);
+                        }
+                    }
+
+                    if (resposta.status === 400 || resposta.status === 401 || resposta.status === 403) {
+                        throw new Error('AUTH_OR_KEY_REQUIRED');
+                    }
+                } catch (erro) {
+                    if (erro.message === 'AUTH_OR_KEY_REQUIRED' || tentativa === atrasos.length) {
+                        throw erro;
+                    }
+                }
+                await new Promise((resolve) => setTimeout(resolve, atrasos[tentativa]));
+            }
+            throw new Error('IA_UNAVAILABLE');
+        }
+
+        /**
+         * Solicita à IA que preencha automaticamente os 4 gatilhos e crie o plano + desafios 100% sob medida
+         */
+        async function gerarPlanoComIA(ajusteUsuario = '', forcarNovaAbordagem = false, respeitarGatilhosEditados = false) {
+            if (gerandoIA) return;
+            gerandoIA = true;
+
+            const tarefa = estado.tarefa.trim();
+            const energia = estado.energia;
+
+            // Mostra tela de carregamento amigável
+            tituloCarregandoIA.textContent = ajusteUsuario
+                ? 'Afinando os 4 gatilhos e o plano com o seu pedido...'
+                : (respeitarGatilhosEditados
+                    ? 'Recalibrando o plano com os gatilhos que você editou...'
+                    : (forcarNovaAbordagem ? 'Criando novos gatilhos e um ângulo totalmente diferente...' : 'Preenchendo os 4 gatilhos e montando seu plano...'));
+            estadoCarregandoIA.classList.remove('hidden');
+            conteudoPlanoIA.classList.add('hidden');
+            avisoModoOffline.classList.add('hidden');
+
+            const systemPrompt = `Você é um mentor prático especialista em Análise do Comportamento (baseado na visão do Dr. Mateus Brasileiro sobre Operações Motivadoras, Ação Calibrada e Reforço Imediato) e produtividade criativa/publicidade.
+Sua missão é responder ao usuário com a mesma profundidade, especificidade e naturalidade de uma conversa 1-a-1 no chat.
+REGRAS RÍGIDAS DE PERSONALIZAÇÃO:
+1. PROIBIDO dar conselhos genéricos ou clichês ("tome água", "fique longe do celular", "faça um rascunho feio", "divida em etapas") a menos que você traduza isso para a mecânica EXATA da tarefa digitada.
+2. Mergulhe no conteúdo real da tarefa: cite elementos concretos, sub-habilidades, formatos, ferramentas, perguntas específicas ou exemplos reais que pertencem àquela tarefa específica.
+3. Você DEVE preencher automaticamente o objeto "gatilhosPreenchidos" deixando a tarefa vaga em algo concreto, mensurável e convidativo:
+   - "tempoMinutos": estritamente 15, 25 ou 40 (calibrado para a energia: 15 para devagar, 25 ou 40 para comum, 40 para alta).
+   - "motivoTempo": 1 frase curta explicando por que esse tempo combina com a tarefa + energia.
+   - "entregaVisivel": algo 100% concreto e palpável que prova que o bloco deu "Accepted" (ex: "3 variações de headline + 1 roteiro de 15s salvo" e nunca "um rascunho pronto").
+   - "olharPares": uma ideia realista e específica de para quem/onde mostrar ou comentar essa entrega específica.
+   - "ritualSensorial": um detalhe sensorial concreto que combina com o clima dessa tarefa específica.
+4. Adapte o nível de exigência à energia informada:
+   - "devagar": reduza drasticamente o atrito inicial (passos minúsculos de 15 min, zero página em branco).
+   - "comum": crie mecânica de jogo/LeetCode (25 ou 40 min, critério claro de acerto e comparação).
+   - "alta": aproveite o pique (40 min) para entrega de impacto real e deixe o próximo passo engatilhado.
+5. Os 4 desafios de sprint em "desafiosSprint" precisam ser 4 exercícios ou missões criativas COMPLETAMENTE DIFERENTES entre si, todas exclusivas para a tarefa digitada e alinhadas aos 4 gatilhos preenchidos.
+6. Responda sempre em português do Brasil, tom direto, humano, inteligente e encorajador.`;
+
+            let userPrompt = `TAREFA DO USUÁRIO: "${tarefa}"
+ENERGIA ATUAL: ${energia} (${INFO_ENERGIA[energia].nome})
+
+Gere:
+- "categoria": rótulo curto da natureza da tarefa (2 a 3 palavras).
+- "diagnosticoCurto": 1 a 2 frases diretas explicando por que essa tarefa específica costuma travar ou fluir nesse nível de energia.
+- "gatilhosPreenchidos": preencha automaticamente os 4 gatilhos (tempoMinutos, motivoTempo, entregaVisivel, olharPares, ritualSensorial) de forma hiper-específica para essa tarefa e energia.
+- "operacoesMotivadoras": exatamente 3 itens práticos (titulo curto + descricao específica para essa tarefa) integrados aos gatilhos.
+- "acaoCalibrada": "passoExato" (o que fazer exatamente neste bloco), "comoComecarEm2Min" (a micro-ação concreta dos primeiros 120 segundos) e "regraDeOuro" (1 frase de calibração específica).
+- "reforcosImediatos": exatamente 3 itens (titulo + descricao) de como gerar sensação real de progresso e recompensa ao concluir ESSA tarefa.
+- "desafiosSprint": exatamente 4 desafios distintos, práticos e sob medida para a tarefa (cada um com modoTag, titulo, detalhe prático passo a passo e meta de Accepted).`;
+
+            if (respeitarGatilhosEditados) {
+                userPrompt += `\n\nGATILHOS EDITADOS PELO USUÁRIO (respeite exatamente esses valores em "gatilhosPreenchidos" e construa todo o plano e os desafios em cima deles):
+- Tempo: ${estado.gatilhos.tempo} minutos
+- Entrega Visível: ${estado.gatilhos.feedback}
+- Olhar de Pares: ${estado.gatilhos.social}
+- Ritual Sensorial: ${estado.gatilhos.ritual}`;
+            }
+
+            if (forcarNovaAbordagem && ultimoPlanoIA) {
+                userPrompt += `\n\nIMPORTANTE: O usuário pediu uma ABORDAGEM DIFERENTE. Crie gatilhos novos e evite repetir as ideias anteriores (antes você sugeriu: "${ultimoPlanoIA.acaoCalibrada?.passoExato || ''}"). Traga ângulos, técnicas e desafios totalmente novos.`;
+            }
+
+            if (ajusteUsuario) {
+                userPrompt += `\n\nPEDIDO DE AJUSTE DO USUÁRIO (prioridade máxima): "${ajusteUsuario}". Reescreva os 4 gatilhos, o plano e os desafios atendendo exatamente a esse pedido.`;
+            }
+
+            try {
+                const planoIA = await chamarGeminiEstruturado(systemPrompt, userPrompt);
+                ultimoPlanoIA = planoIA;
+                renderizarPlanoIA(planoIA, false);
+                if (ajusteUsuario) {
+                    inputAjusteIA.value = '';
+                    mostrarToast('Gatilhos e plano afinados pela IA!');
+                } else if (respeitarGatilhosEditados) {
+                    estado.gatilhosEditadosManualmente = false;
+                    btnRecalibrarGatilhos.classList.add('hidden');
+                    mostrarToast('Plano recalibrado com os seus gatilhos!');
+                } else if (forcarNovaAbordagem) {
+                    mostrarToast('Nova abordagem criada pela IA!');
+                }
+            } catch (erro) {
+                // Fallback elegante para o motor local se estiver offline ou sem chave no GitHub Pages
+                avisoModoOffline.classList.remove('hidden');
+                montarPlanoESprint(false, respeitarGatilhosEditados);
+            } finally {
+                gerandoIA = false;
+                estadoCarregandoIA.classList.add('hidden');
+                conteudoPlanoIA.classList.remove('hidden');
+            }
+        }
+
+        /**
+         * Renderiza os 4 gatilhos auto-preenchidos + plano retornado pela IA na Tela 3 e na Arena de Sprint
+         */
+        function renderizarPlanoIA(planoIA, manterTimer = false) {
+            const infoE = INFO_ENERGIA[estado.energia];
+            const gp = planoIA.gatilhosPreenchidos || {};
+            const temposValidos = [15, 25, 40];
+            const tempoEscolhido = temposValidos.includes(Number(gp.tempoMinutos))
+                ? Number(gp.tempoMinutos)
+                : infoE.tempoPadrao;
+
+            // Salva os 4 gatilhos auto-preenchidos pela IA no estado
+            estado.gatilhos = {
+                tempo: String(tempoEscolhido),
+                motivoTempo: gp.motivoTempo || `Bloco calibrado para ${infoE.nome.toLowerCase()}.`,
+                feedback: gp.entregaVisivel || 'Entrega concreta visível ao final do bloco',
+                social: gp.olharPares || 'Compartilhar o resultado com 1 colega',
+                ritual: gp.ritualSensorial || 'Playlist de foco + ambiente limpo'
+            };
+            salvarEstadoLocal();
+
+            desafiosAtuais = Array.isArray(planoIA.desafiosSprint) && planoIA.desafiosSprint.length
+                ? planoIA.desafiosSprint
+                : gerarRecomendacoesPersonalizadas(true).desafios;
+
+            estado.indiceDesafio = 0;
+
+            // Cabeçalho e badges
+            badgeOrigemPlano.textContent = '✨ Personalizado por IA';
+            badgeOrigemPlano.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300';
+            badgeEnergiaPlano.textContent = infoE.nome;
+            badgeEnergiaPlano.className = `px-2.5 py-0.5 rounded-full text-xs font-bold ${infoE.badgeClasse}`;
+            badgeCategoriaPlano.textContent = planoIA.categoria || 'Plano Sob Medida';
+            tituloTarefaPlano.textContent = estado.tarefa.trim();
+
+            if (planoIA.diagnosticoCurto) {
+                diagnosticoIA.textContent = planoIA.diagnosticoCurto;
+                diagnosticoIA.classList.remove('hidden');
+            } else {
+                diagnosticoIA.classList.add('hidden');
+            }
+
+            // Preenche o bloco interativo dos 4 Gatilhos
+            renderizarGatilhosAuto();
+
+            // 1. Operações Motivadoras
+            listaOperacoes.innerHTML = (planoIA.operacoesMotivadoras || []).map((item) => `
+                <li class="flex items-start gap-2">
+                    <span class="text-amber-600 dark:text-amber-400 font-bold mt-0.5">•</span>
+                    <span><strong>${escaparHtml(item.titulo)}:</strong> ${escaparHtml(item.descricao)}</span>
+                </li>
+            `).join('');
+
+            // 2. Ação Calibrada
+            const ac = planoIA.acaoCalibrada || {};
+            boxAcaoCalibrada.innerHTML = `
+                <p>${escaparHtml(ac.passoExato || '')}</p>
+                <div class="rounded-xl bg-white/70 dark:bg-zinc-900/60 border border-indigo-200/70 dark:border-indigo-800/40 p-3 text-xs space-y-1">
+                    <div class="font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">Primeiros 2 minutos:</div>
+                    <p class="text-indigo-950/90 dark:text-indigo-100/90">${escaparHtml(ac.comoComecarEm2Min || '')}</p>
+                </div>
+                <div class="pt-1 text-xs font-semibold text-indigo-800 dark:text-indigo-300">
+                    💡 ${escaparHtml(ac.regraDeOuro || '')}
+                </div>
+            `;
+
+            // 3. Reforços Imediatos
+            listaReforcos.innerHTML = (planoIA.reforcosImediatos || []).map((item) => `
+                <li class="flex items-start gap-2">
+                    <span class="text-emerald-600 dark:text-emerald-400 font-bold mt-0.5">✓</span>
+                    <span><strong>${escaparHtml(item.titulo)}:</strong> ${escaparHtml(item.descricao)}</span>
+                </li>
+            `).join('');
+
+            if (!manterTimer && !rodando) {
+                definirMinutos(tempoEscolhido);
+            }
+            renderizarDesafioAtual();
+        }
+
+        /**
+         * Renderiza o modo reserva (local) preenchendo também os 4 gatilhos automaticamente
+         */
+        function montarPlanoESprint(manterTimer = false, respeitarGatilhosEditados = false) {
+            const plano = gerarRecomendacoesPersonalizadas(respeitarGatilhosEditados);
+            const infoE = INFO_ENERGIA[estado.energia];
+            const gp = plano.gatilhosPreenchidos;
+            desafiosAtuais = plano.desafios;
+
+            estado.gatilhos = {
+                tempo: String(gp.tempoMinutos),
+                motivoTempo: gp.motivoTempo,
+                feedback: gp.entregaVisivel,
+                social: gp.olharPares,
+                ritual: gp.ritualSensorial
+            };
+            salvarEstadoLocal();
+
+            if (!manterTimer) {
+                estado.indiceDesafio = estado.energia === 'devagar' ? 0 : (estado.energia === 'alta' ? 3 : 1);
+            }
+
+            // Cabeçalho do plano
+            badgeOrigemPlano.textContent = 'Modo Reserva (Local)';
+            badgeOrigemPlano.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-stone-200 dark:bg-zinc-800 text-stone-700 dark:text-zinc-300';
+            diagnosticoIA.classList.add('hidden');
+            badgeEnergiaPlano.textContent = infoE.nome;
+            badgeEnergiaPlano.className = `px-2.5 py-0.5 rounded-full text-xs font-bold ${infoE.badgeClasse}`;
+            badgeCategoriaPlano.textContent = plano.cat.rotulo;
+            tituloTarefaPlano.textContent = estado.tarefa.trim();
+
+            // Preenche o bloco interativo dos 4 Gatilhos
+            renderizarGatilhosAuto();
+
+            // Renderiza os 3 blocos de sugestões
+            listaOperacoes.innerHTML = plano.operacoes.map((item) => `
+                <li class="flex items-start gap-2">
+                    <span class="text-amber-600 dark:text-amber-400 font-bold mt-0.5">•</span>
+                    <span>${item}</span>
+                </li>
+            `).join('');
+
+            boxAcaoCalibrada.innerHTML = `
+                <p>${plano.acaoPrincipal}</p>
+                <div class="pt-2.5 mt-2 border-t border-indigo-200/70 dark:border-indigo-800/40 text-xs font-semibold text-indigo-800 dark:text-indigo-300">
+                    💡 ${escaparHtml(plano.dicaExtraAcao)}
+                </div>
+            `;
+
+            listaReforcos.innerHTML = plano.reforcos.map((item) => `
+                <li class="flex items-start gap-2">
+                    <span class="text-emerald-600 dark:text-emerald-400 font-bold mt-0.5">✓</span>
+                    <span>${item}</span>
+                </li>
+            `).join('');
+
+            if (!manterTimer && !rodando) {
+                definirMinutos(plano.tempoAlvo);
+            }
+            renderizarDesafioAtual();
+        }
+
+        /**
+         * Renderiza o desafio personalizado selecionado na Arena de Sprint
+         */
+        function renderizarDesafioAtual() {
+            if (!desafiosAtuais.length) return;
+            const idx = estado.indiceDesafio % desafiosAtuais.length;
+            const d = desafiosAtuais[idx];
+
+            tagDesafio.textContent = `${d.modoTag} • ${idx + 1}/${desafiosAtuais.length} • ${minutosSelecionados} min`;
+            tituloDesafio.textContent = d.titulo;
+            detalheDesafio.textContent = d.detalhe;
+            textoMetaEntrega.textContent = d.meta;
+        }
+
+        /**
+         * Controles do Cronômetro
+         */
+        function definirMinutos(min) {
+            pausarTimer();
+            minutosSelecionados = min;
+            segundosRestantes = min * 60;
+            atualizarDisplayTimer();
+            atualizarBotoesTempo();
+            renderizarDesafioAtual();
+        }
+
+        function atualizarBotoesTempo() {
+            botoesTempo.forEach((btn) => {
+                const ativo = Number(btn.dataset.min) === minutosSelecionados;
+                if (ativo) {
+                    btn.className = 'btn-tempo flex-1 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition-colors cursor-pointer';
+                } else {
+                    btn.className = 'btn-tempo flex-1 py-1.5 rounded-lg text-xs font-bold text-indigo-100 hover:bg-white/10 transition-colors cursor-pointer';
+                }
+            });
+        }
+
+        function formatarTempo(segundos) {
+            const min = Math.floor(segundos / 60);
+            const seg = segundos % 60;
+            return `${String(min).padStart(2, '0')}:${String(seg).padStart(2, '0')}`;
+        }
+
+        function atualizarDisplayTimer() {
+            const texto = formatarTempo(segundosRestantes);
+            displayTimer.textContent = texto;
+            document.title = rodando ? `${texto} • ${estado.tarefa.trim() || 'Sprint'}` : TITULO_PADRAO;
+
+            const totalSegundos = minutosSelecionados * 60;
+            const percentual = totalSegundos > 0 ? ((totalSegundos - segundosRestantes) / totalSegundos) * 100 : 0;
+            barraProgresso.style.width = `${Math.min(100, Math.max(0, percentual))}%`;
+        }
+
+        function iniciarOuPausarTimer() {
+            if (rodando) {
+                pausarTimer();
+            } else {
+                if (segundosRestantes <= 0) {
+                    segundosRestantes = minutosSelecionados * 60;
+                }
+                rodando = true;
+                btnIniciar.textContent = 'Pausar';
+                feedbackVitoria.classList.add('hidden');
+                atualizarDisplayTimer();
+
+                intervaloTimer = setInterval(() => {
+                    segundosRestantes -= 1;
+                    atualizarDisplayTimer();
+
+                    if (segundosRestantes <= 0) {
+                        pausarTimer();
+                        registrarVitoria();
+                    }
+                }, 1000);
+            }
+        }
+
+        function pausarTimer() {
+            rodando = false;
+            if (intervaloTimer) {
+                clearInterval(intervaloTimer);
+                intervaloTimer = null;
+            }
+            document.title = TITULO_PADRAO;
+            btnIniciar.textContent = segundosRestantes < minutosSelecionados * 60 && segundosRestantes > 0 ? 'Continuar' : 'Iniciar';
+        }
+
+        function resetarTimer() {
+            pausarTimer();
+            segundosRestantes = minutosSelecionados * 60;
+            atualizarDisplayTimer();
+            btnIniciar.textContent = 'Iniciar';
+            feedbackVitoria.classList.add('hidden');
+        }
+
+        /**
+         * Registra vitória ("Accepted") no placar + lista de vitórias de hoje
+         */
+        function registrarVitoria() {
+            pausarTimer();
+            estado.sprintsHoje += 1;
+            estado.sprintsTotal += 1;
+
+            const agora = new Date();
+            const hora = `${String(agora.getHours()).padStart(2, '0')}:${String(agora.getMinutes()).padStart(2, '0')}`;
+            estado.vitoriasHoje.unshift({
+                tarefa: estado.tarefa.trim() || 'Sprint concluído',
+                minutos: minutosSelecionados,
+                hora: hora,
+                energia: estado.energia
+            });
+
+            salvarEstadoLocal();
+            atualizarPlacarEVitorias();
+            tocarSomVitoria();
+
+            barraProgresso.style.width = '100%';
+            feedbackVitoria.classList.remove('hidden');
+            feedbackVitoria.textContent = `ACCEPTED! Sprint #${estado.sprintsHoje} hoje (${estado.sprintsTotal} total). Mandou bem!`;
+            mostrarToast(`ACCEPTED! "${estado.tarefa.trim() || 'Sprint'}" registrado.`);
+        }
+
+        function atualizarPlacarEVitorias() {
+            contadorSprints.textContent = estado.sprintsHoje;
+            contadorTotal.textContent = estado.sprintsTotal;
+            contadorSprintsMobile.textContent = estado.sprintsHoje;
+            contadorTotalMobile.textContent = estado.sprintsTotal;
+            resumoPlacar.textContent = `${estado.sprintsHoje} hoje • ${estado.sprintsTotal} total`;
+
+            if (estado.sprintsHoje > 0 || estado.sprintsTotal > 0) {
+                badgeVitorias.classList.remove('hidden');
+                badgeVitorias.classList.add('flex');
+            }
+
+            if (!estado.vitoriasHoje.length) {
+                listaVitoriasHoje.innerHTML = `
+                    <p class="text-xs sm:text-sm text-stone-500 dark:text-zinc-400 py-2">
+                        Nenhuma vitória registrada ainda hoje. Monte sua primeira tarefa acima e feche um sprint para ver seu placar crescer!
+                    </p>
+                `;
+                return;
+            }
+
+            listaVitoriasHoje.innerHTML = estado.vitoriasHoje.map((v) => {
+                const iconeEnergia = v.energia === 'devagar' ? '🐢' : (v.energia === 'alta' ? '🔥' : '⚡');
+                return `
+                    <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200/80 dark:border-emerald-800/40">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-extrabold shrink-0">✓</span>
+                            <div class="min-w-0">
+                                <p class="text-sm font-bold text-stone-900 dark:text-white truncate">${escaparHtml(v.tarefa)}</p>
+                                <p class="text-xs text-stone-500 dark:text-zinc-400">${iconeEnergia} Bloco de ${v.minutos} min • Concluído às ${v.hora}</p>
+                            </div>
+                        </div>
+                        <span class="shrink-0 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                            Accepted
+                        </span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // =========================================================================
+        // EVENTOS DA INTERFACE
+        // =========================================================================
+        btnCopiarLink.addEventListener('click', copiarLinkAtual);
+        btnSom.addEventListener('click', alternarSom);
+        btnTema.addEventListener('click', alternarTema);
+
+        // Stepper clicável no topo
+        stepPills.forEach((pill) => {
+            pill.addEventListener('click', () => {
+                irParaEtapa(Number(pill.dataset.irEtapa));
+            });
+        });
+
+        // Inputs da Etapa 1 (limpa e rápida, sem precisar preencher os 4 gatilhos manualmente)
+        inputTarefa.addEventListener('input', () => {
+            estado.tarefa = inputTarefa.value;
+            salvarEstadoLocal();
+        });
+
+        inputTarefa.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                irParaEtapa(2);
+            }
+        });
+
+        btnsExemplo.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                inputTarefa.value = btn.dataset.exemplo || '';
+                estado.tarefa = inputTarefa.value;
+                salvarEstadoLocal();
+                inputTarefa.focus();
+            });
+        });
+
+        btnLimparForm.addEventListener('click', () => {
+            inputTarefa.value = '';
+            estado.tarefa = '';
+            salvarEstadoLocal();
+            inputTarefa.focus();
+            mostrarToast('Tarefa limpa.');
+        });
+
+        btnProximoEnergia.addEventListener('click', () => irParaEtapa(2));
+
+        // Controles da Etapa 2 (Energia)
+        cardsEnergia.forEach((card) => {
+            card.addEventListener('click', () => {
+                estado.energia = card.dataset.energia;
+                atualizarCardsEnergia();
+                salvarEstadoLocal();
+            });
+        });
+
+        btnVoltarEtapa1.addEventListener('click', () => irParaEtapa(1));
+        btnVoltarEtapa1Rodape.addEventListener('click', () => irParaEtapa(1));
+        btnGerarPlano.addEventListener('click', () => irParaEtapa(3));
+
+        // Controles dos 4 Gatilhos Auto-preenchidos (Editáveis + Checklist na Etapa 3)
+        function marcarGatilhoEditado() {
+            estado.gatilhosEditadosManualmente = true;
+            btnRecalibrarGatilhos.classList.remove('hidden');
+            atualizarTextoMissaoEspecifica();
+            salvarEstadoLocal();
+        }
+
+        btnsGatilhoTempo.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const novoTempo = btn.dataset.gatilhoTempo;
+                estado.gatilhos.tempo = novoTempo;
+                atualizarBotoesGatilhoTempo();
+                if (!rodando) {
+                    definirMinutos(Number(novoTempo));
+                }
+                marcarGatilhoEditado();
+            });
+        });
+
+        inputGFeedback.addEventListener('input', () => {
+            estado.gatilhos.feedback = inputGFeedback.value;
+            marcarGatilhoEditado();
+        });
+
+        inputGSocial.addEventListener('input', () => {
+            estado.gatilhos.social = inputGSocial.value;
+            marcarGatilhoEditado();
+        });
+
+        inputGRitual.addEventListener('input', () => {
+            estado.gatilhos.ritual = inputGRitual.value;
+            marcarGatilhoEditado();
+        });
+
+        btnsCheckGatilho.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const chave = btn.dataset.checkGatilho;
+                estado.gatilhosProntos[chave] = !estado.gatilhosProntos[chave];
+                atualizarVisualChecklistGatilhos();
+            });
+        });
+
+        btnRecalibrarGatilhos.addEventListener('click', () => {
+            gerarPlanoComIA('', false, true);
+        });
+
+        // Ações rápidas da Etapa 3
+        btnTrocarEnergia.addEventListener('click', () => irParaEtapa(2));
+        btnNovaTarefa.addEventListener('click', () => {
+            irParaEtapa(1);
+            inputTarefa.focus();
+        });
+
+        btnVariarPlano.addEventListener('click', () => {
+            estado.variacaoPlano += 1;
+            resetarChecklistGatilhos();
+            gerarPlanoComIA('', true, false);
+        });
+
+        btnEnviarAjuste.addEventListener('click', () => {
+            const textoAjuste = inputAjusteIA.value.trim();
+            if (!textoAjuste) {
+                mostrarToast('Escreva o que você gostaria de ajustar no plano.');
+                inputAjusteIA.focus();
+                return;
+            }
+            resetarChecklistGatilhos();
+            gerarPlanoComIA(textoAjuste, false, false);
+        });
+
+        inputAjusteIA.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                btnEnviarAjuste.click();
+            }
+        });
+
+        // Modal de configuração opcional da chave Gemini (para uso externo no GitHub Pages)
+        function abrirModalIA() {
+            inputChaveIA.value = chaveApiSessao;
+            modalConfigIA.classList.remove('hidden');
+            inputChaveIA.focus();
+        }
+
+        function fecharModalIA() {
+            modalConfigIA.classList.add('hidden');
+        }
+
+        btnConfigIA.addEventListener('click', abrirModalIA);
+        btnAbrirConfigAviso.addEventListener('click', abrirModalIA);
+        btnFecharModalIA.addEventListener('click', fecharModalIA);
+        modalConfigIA.addEventListener('click', (e) => {
+            if (e.target === modalConfigIA) fecharModalIA();
+        });
+
+        btnSalvarChaveIA.addEventListener('click', () => {
+            chaveApiSessao = inputChaveIA.value.trim();
+            fecharModalIA();
+            mostrarToast(chaveApiSessao ? 'Chave aplicada! Recarregando plano com IA...' : 'Usando configuração padrão.');
+            if (estado.etapa === 3 && estado.tarefa.trim()) {
+                gerarPlanoComIA('', false);
+            }
+        });
+
+        btnLimparChaveIA.addEventListener('click', () => {
+            chaveApiSessao = '';
+            inputChaveIA.value = '';
+            mostrarToast('Chave removida desta sessão.');
+        });
+
+        btnSortear.addEventListener('click', () => {
+            estado.indiceDesafio += 1;
+            renderizarDesafioAtual();
+        });
+
+        botoesTempo.forEach((btn) => {
+            btn.addEventListener('click', () => definirMinutos(Number(btn.dataset.min)));
+        });
+
+        btnIniciar.addEventListener('click', iniciarOuPausarTimer);
+        btnResetar.addEventListener('click', resetarTimer);
+        btnConcluir.addEventListener('click', registrarVitoria);
+
+        // Inicialização após carregamento completo
+        window.onload = function () {
+            carregarEstadoLocal();
+            irParaEtapa(1, false);
+        };
+    </script>
+</body>
+</html>
