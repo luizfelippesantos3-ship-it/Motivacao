@@ -82,6 +82,7 @@
                 >
                     <span aria-hidden="true">✨</span>
                     <span class="hidden sm:inline">IA</span>
+                    <span id="ponto-chave-salva" class="hidden w-2 h-2 rounded-full bg-emerald-500" title="Chave salva neste navegador"></span>
                 </button>
 
                 <!-- Botão Copiar Link do Site -->
@@ -800,13 +801,18 @@
 
             <p class="text-xs sm:text-sm text-stone-600 dark:text-zinc-300 leading-relaxed">
                 Aqui no <strong>Preview</strong>, a IA funciona automaticamente sem precisar configurar nada.
-                Se você subir este site para o <strong>GitHub Pages</strong>, cole abaixo uma chave gratuita do Google AI Studio para manter as sugestões inteligentes funcionando lá também (ela fica só no seu navegador, sem ir para o código do GitHub).
+                Se você subir este site para o <strong>GitHub Pages</strong>, cole abaixo sua chave gratuita do Google AI Studio. Ela ficará <strong>salva localmente apenas neste navegador</strong> (nunca vai para o código do GitHub), assim você não precisa colar toda vez.
             </p>
 
             <div class="space-y-2">
-                <label for="input-chave-ia" class="block text-xs font-bold text-stone-700 dark:text-zinc-300">
-                    Chave da API Gemini (opcional)
-                </label>
+                <div class="flex items-center justify-between gap-2">
+                    <label for="input-chave-ia" class="block text-xs font-bold text-stone-700 dark:text-zinc-300">
+                        Chave da API Gemini (opcional)
+                    </label>
+                    <span id="status-chave-ia" class="hidden text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                        ✓ Salva neste navegador
+                    </span>
+                </div>
                 <input
                     id="input-chave-ia"
                     type="password"
@@ -818,10 +824,10 @@
 
             <div class="flex items-center justify-end gap-2 pt-2">
                 <button id="btn-limpar-chave-ia" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-stone-500 hover:bg-stone-100 dark:hover:bg-zinc-800 cursor-pointer">
-                    Limpar
+                    Remover chave
                 </button>
                 <button id="btn-salvar-chave-ia" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer">
-                    Aplicar nesta sessão
+                    Salvar neste navegador
                 </button>
             </div>
         </div>
@@ -841,6 +847,7 @@
     <script>
         const TITULO_PADRAO = 'Guia Visual de Motivação — Publicidade & Comportamento';
         const CHAVE_STORAGE = 'guia_motivacao_assistente_v3';
+        const CHAVE_STORAGE_API = 'guia_motivacao_gemini_api_key';
 
         /**
          * Metadados dos 3 níveis de energia
@@ -968,9 +975,11 @@
         const btnsCheckGatilho = document.querySelectorAll('.btn-check-gatilho');
 
         const btnConfigIA = document.getElementById('btn-config-ia');
+        const pontoChaveSalva = document.getElementById('ponto-chave-salva');
         const modalConfigIA = document.getElementById('modal-config-ia');
         const btnFecharModalIA = document.getElementById('btn-fechar-modal-ia');
         const inputChaveIA = document.getElementById('input-chave-ia');
+        const statusChaveIA = document.getElementById('status-chave-ia');
         const btnSalvarChaveIA = document.getElementById('btn-salvar-chave-ia');
         const btnLimparChaveIA = document.getElementById('btn-limpar-chave-ia');
 
@@ -1119,6 +1128,12 @@
                 if (temaSalvo === 'dark' || (!temaSalvo && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
                     document.documentElement.classList.add('dark');
                 }
+
+                // Recupera a chave da API Gemini salva localmente neste navegador
+                const chaveSalva = localStorage.getItem(CHAVE_STORAGE_API);
+                if (chaveSalva) {
+                    chaveApiSessao = chaveSalva.trim();
+                }
             } catch (erro) {
                 console.warn('Armazenamento local indisponível:', erro);
             }
@@ -1128,6 +1143,7 @@
 
             atualizarIconeTema();
             atualizarIconeSom();
+            atualizarIndicadorChaveIA();
             atualizarCardsEnergia();
             atualizarPlacarEVitorias();
         }
@@ -2078,38 +2094,16 @@ Gere:
 
         // Ações rápidas da Etapa 3
         btnTrocarEnergia.addEventListener('click', () => irParaEtapa(2));
-        btnNovaTarefa.addEventListener('click', () => {
-            irParaEtapa(1);
-            inputTarefa.focus();
-        });
+        // Modal de configuração opcional da chave Gemini (salva localmente no navegador para uso no GitHub Pages)
+        function atualizarIndicadorChaveIA() {
+            const temChave = Boolean(chaveApiSessao);
+            pontoChaveSalva.classList.toggle('hidden', !temChave);
+            statusChaveIA.classList.toggle('hidden', !temChave);
+        }
 
-        btnVariarPlano.addEventListener('click', () => {
-            estado.variacaoPlano += 1;
-            resetarChecklistGatilhos();
-            gerarPlanoComIA('', true, false);
-        });
-
-        btnEnviarAjuste.addEventListener('click', () => {
-            const textoAjuste = inputAjusteIA.value.trim();
-            if (!textoAjuste) {
-                mostrarToast('Escreva o que você gostaria de ajustar no plano.');
-                inputAjusteIA.focus();
-                return;
-            }
-            resetarChecklistGatilhos();
-            gerarPlanoComIA(textoAjuste, false, false);
-        });
-
-        inputAjusteIA.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                btnEnviarAjuste.click();
-            }
-        });
-
-        // Modal de configuração opcional da chave Gemini (para uso externo no GitHub Pages)
         function abrirModalIA() {
             inputChaveIA.value = chaveApiSessao;
+            atualizarIndicadorChaveIA();
             modalConfigIA.classList.remove('hidden');
             inputChaveIA.focus();
         }
@@ -2127,17 +2121,39 @@ Gere:
 
         btnSalvarChaveIA.addEventListener('click', () => {
             chaveApiSessao = inputChaveIA.value.trim();
+            try {
+                if (chaveApiSessao) {
+                    localStorage.setItem(CHAVE_STORAGE_API, chaveApiSessao);
+                } else {
+                    localStorage.removeItem(CHAVE_STORAGE_API);
+                }
+            } catch (erro) {
+                console.warn('Não foi possível salvar a chave localmente:', erro);
+            }
+            atualizarIndicadorChaveIA();
             fecharModalIA();
-            mostrarToast(chaveApiSessao ? 'Chave aplicada! Recarregando plano com IA...' : 'Usando configuração padrão.');
+            if (chaveApiSessao) {
+                mostrarToast(estado.etapa === 3 && estado.tarefa.trim()
+                    ? 'Chave salva neste navegador! Recarregando plano com IA...'
+                    : 'Chave salva neste navegador!');
+            } else {
+                mostrarToast('Usando configuração padrão.');
+            }
             if (estado.etapa === 3 && estado.tarefa.trim()) {
-                gerarPlanoComIA('', false);
+                gerarPlanoComIA('', false, false);
             }
         });
 
         btnLimparChaveIA.addEventListener('click', () => {
             chaveApiSessao = '';
             inputChaveIA.value = '';
-            mostrarToast('Chave removida desta sessão.');
+            try {
+                localStorage.removeItem(CHAVE_STORAGE_API);
+            } catch (erro) {
+                console.warn('Não foi possível remover a chave localmente:', erro);
+            }
+            atualizarIndicadorChaveIA();
+            mostrarToast('Chave removida deste navegador.');
         });
 
         btnSortear.addEventListener('click', () => {
